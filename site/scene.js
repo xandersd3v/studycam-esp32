@@ -5,7 +5,8 @@ window.mountViewer = function (view, id) {
     pi = Math.PI,
     B = id === 'B',
     C = id === 'C',
-    D = id === 'D';
+    D = id === 'D',
+    stacked = C || D;
   const canvas = view.querySelector('canvas'),
     labelLayer = view.querySelector('.leaders');
   const q = (sel) => view.querySelector(sel);
@@ -21,7 +22,7 @@ window.mountViewer = function (view, id) {
   gl.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
     cam = new T.OrthographicCamera(-45, 45, 30, -30, 0.1, 600);
-  cam.up.set(0, D ? 1 : 0, D ? 0 : 1);
+  cam.up.set(0, stacked ? 1 : 0, stacked ? 0 : 1);
   const world = new T.Group();
   scene.add(world);
   const hemi = new T.HemisphereLight(0xffffff, 0xb9c8ef, 1.8);
@@ -238,7 +239,7 @@ window.mountViewer = function (view, id) {
     for (const a of [-1, 1])
       for (const b of [-1, 1]) {
         box(g, 1.9, 0.55, 0.32, silver, 3 * a, 2 * b, 0);
-        box(g, 0.35, 0.54, 2, silver, 3.78 * a, b * 2, -0.88);
+        if (!C || p !== keypad) box(g, 0.35, 0.54, 2, silver, 3.78 * a, b * 2, -0.88);
       }
     box(g, 6, 6, 2.65, black, 0, 0, 1.33, 0.48);
     box(g, 5.82, 5.82, 0.26, silver, 0, 0, 2.75, 0.51);
@@ -345,12 +346,12 @@ window.mountViewer = function (view, id) {
     plug = group(),
     connections = [];
   const bW = C ? 27 : 18,
-    bH = C ? 40 : 21,
+    bH = C ? 40.5 : 21,
     pitch = C ? 8 : 7,
-    rail = C ? 11.45 : 7.62;
-  const boardPin = (side, i) => [side * rail, (i - (pitch - 1) / 2) * 2.54 + (C ? -6 : 0), 0.69];
-  box(board, bW, bH, 1.12, C ? 0x16202d : pcb, 0, 0, 0, 1.05);
-  traces(board, bW, bH, 0.58);
+    rail = C ? 11.43 : 7.62;
+  const boardPin = (side, i) => [side * rail, (i - (pitch - 1) / 2) * 2.54 + (C ? -6.53 : 0), C ? 0.84 : 0.69];
+  box(board, bW, bH, C ? 1.6 : 1.12, C ? 0x16202d : pcb, 0, 0, 0, 1.05);
+  traces(board, bW, bH, C ? 0.81 : 0.58);
   for (const s of [-1, 1])
     for (let i = 0; i < pitch; i++) {
       const [x, y, z] = boardPin(s, i);
@@ -361,10 +362,14 @@ window.mountViewer = function (view, id) {
         box(board, 0.11, 1.25, 1.02, gold, s * 9.08, y, 0);
       }
       if (B || C) {
-        box(pins, 0.62, 0.62, 9.2, gold, x, y, -3.6);
+        box(pins, 0.62, 0.62, C ? 10.5 : 9.2, gold, x, y, C ? -4.05 : -3.6);
         box(pins, 2.44, 2.48, 2.5, black, x, y, -1.84, 0.12);
       }
-      if (C || B) box(support, 2.85, 2.5, 6.6, dark, x, y, 3.88, 0.14);
+      if (C || B) box(support, 2.85, 2.5, C ? 8.2 : 6.6, dark, x, y, C ? 4.9 : 3.88, 0.14);
+      if (C) {
+        disc(support, 0.71, 0.32, silver, x, y, -0.94, 16);
+        box(support, 0.56, 0.56, 2.25, gold, x, y, -1.89);
+      }
     }
   chip(board, 0, 1, 0.6, 7, 5.1);
   box(board, 11.5, 12.4, 1.4, silver, 0, C ? -0.3 : 1.8, -1.28, 0.5);
@@ -436,17 +441,17 @@ window.mountViewer = function (view, id) {
     box(board, 12.95, 10, 1.33, silver, 0.44, -14, 1.35, 0.4);
     box(board, 11.7, 0.25, 0.7, black, 0.44, -19, 1.27);
     for (const k of [-1, 1]) box(board, 1.1, 3, 0.08, dark, k * 3.85, -13.4, 2.08);
-    box(board, 4.7, 4.7, 0.84, 0xeae6d6, 9.4, 9.5, 1.14, 0.28);
-    disc(board, 1.66, 0.37, 0xffcf47, 9.4, 9.5, 1.63);
+    box(board, 4.7, 4.7, 0.84, 0xeae6d6, -9.4, 9.5, 1.14, 0.28);
+    disc(board, 1.66, 0.37, 0xffcf47, -9.4, 9.5, 1.63);
     for (let i = 0; i < 8; i++) {
       smd(board, -8.3, -5 + 0.99 * i, 0.66, i % 2);
       smd(board, 8.4, -7 + 0.86 * i, 0.6, i % 3);
     }
-    silk(board, 'ESP32-CAM', 0, -7.5, 0.64, 12.5, 1.53);
-    silk(board, 'OV2640', -7.9, 11.9, 0.61, 6, 1);
-    box(support, 27, 40, 1.2, 0x101d29, 0, 0, 0, 0.72);
+    silk(board, 'ESP32-CAM', 0, -7.5, 0.86, 12.5, 1.53);
+    silk(board, 'OV2640', 7.9, 11.9, 0.86, 6, 1);
+    box(support, 27, 40, 1.6, 0x101d29, 0, 0, 0, 0.72);
     chip(support, -1, 0, 0.62, 8, 6.1);
-    socket(support, 0, -18.4, 0.62, true);
+    socket(support, 0, -18.4, 0.8, true);
     tactile(support, -8.2, -17, 0.63, 0.58);
     tactile(support, 8.2, -17, 0.63, 0.58);
   }
@@ -471,11 +476,12 @@ window.mountViewer = function (view, id) {
     ring(display, 18.15, 0.12, 0x616f84, 0, 0, 3.12);
     glass(display, true);
   } else {
-    box(display, 27.2, 26.7, 1.1, blue, 0, 0, 0, 0.76);
+    box(display, C ? 27.3 : 27.2, C ? 26.8 : 26.7, 1.1, blue, 0, 0, 0, 0.76);
     for (const a of [-1, 1]) for (const b of [-1, 1]) hole(display, a * 11.62, b * 11.3, 0.58, 1.12);
-    box(display, 25.7, 16.94, 1.25, 0x151b28, 0, -0.65, 1.21, 0.51);
-    box(display, 24.8, 15.96, 0.09, 0x070c15, 0, -0.65, 1.87, 0.4);
-    glass(display, false);
+    const screen = C ? group(display, 0, 0, 2.48) : display;
+    box(screen, 25.7, 16.94, 1.25, 0x151b28, 0, -0.65, 1.21, 0.51);
+    box(screen, 24.8, 15.96, 0.09, 0x070c15, 0, -0.65, 1.87, 0.4);
+    glass(screen, false);
     box(display, 12, 2.86, 0.22, 0xc26e20, 0, -9.83, 0.87);
     for (let i = 0; i < 20; i++) box(display, 0.14, 2.42, 0.045, gold, (i - 9.5) * 0.53, -9.71, 1.03);
     box(display, 11.6, 1, 0.45, black, 0, -11.28, 1.06);
@@ -483,11 +489,16 @@ window.mountViewer = function (view, id) {
     for (let i = 0; i < 4; i++) {
       const x = (i - 1.5) * 2.54;
       hole(display, x, 11.98, 0.58, 0.55);
-      if (!D) box(display, 0.59, 0.59, 3.2, gold, x, 11.98, 0.26);
+      if (!stacked) box(display, 0.59, 0.59, 3.2, gold, x, 11.98, 0.26);
       silk(display, ['GND', 'VCC', 'SCL', 'SDA'][i], x, 9.63, 0.6, 2.18, 1.01);
     }
     for (let i = 0; i < 6; i++) smd(display, (i - 2.5) * 2.8, 4, -0.99, i % 2);
-    tactile(keypad, 0, 0, 0.28);
+    tactile(keypad, 0, 0, C ? 0 : 0.28);
+    if (C) {
+      // The display envelope includes its rear components and the glass.
+      box(display, 25.7, 16.94, 2.54, 0x232c3d, 0, -0.65, 1.8, 0.5);
+      for (let i = 0; i < 4; i++) disc(display, 0.53, 0.46, silver, (i - 1.5) * 2.54, 11.98, 0.69, 20);
+    }
   }
   /* Cabling follows the moving connectors. The diagrams define pin identity. */
   const usbCenter = C ? -21.6 : -11.16;
@@ -506,13 +517,11 @@ window.mountViewer = function (view, id) {
     0xd3dae0,
     1.47,
   );
-  const root = C ? [-16, 1, 1] : B ? [0, 0, 3] : [-15, -4, 0],
-    dsp = C ? [17, 8, 1] : [14, 8, 0],
-    pad = C ? [16, -13, -0.5] : [13, -13, -0.6];
-  if (!B && !D) {
-    const source = C
-      ? [boardPin(-1, 1), boardPin(1, 0), boardPin(-1, 5), boardPin(-1, 3), boardPin(-1, 2)]
-      : [boardPin(-1, 1), boardPin(-1, 2), boardPin(1, 5), boardPin(1, 4), boardPin(1, 1)];
+  const root = B ? [0, 0, 3] : [-15, -4, 0],
+    dsp = [14, 8, 0],
+    pad = [13, -13, -0.6];
+  if (!B && !stacked) {
+    const source = [boardPin(-1, 1), boardPin(-1, 2), boardPin(1, 5), boardPin(1, 4), boardPin(1, 1)];
     for (let i = 0; i < 6; i++) {
       const o = cable(
         world,
@@ -570,6 +579,201 @@ window.mountViewer = function (view, id) {
       geo.setIndex(index);
       add(parent, geo, m, 0, 0, 0);
     });
+  }
+  // Compact C. Same origin as hardware/compact/carrier.py. The OLED faces +Z, USB exits at -Y.
+  function compactAssembly() {
+    const carrier = group(),
+      white = 0xb1c4dc,
+      padColor = 0x758ba2;
+    const outline = new T.Shape();
+    outline.moveTo(-13.5, 22);
+    outline.lineTo(13.5, 22);
+    outline.quadraticCurveTo(16, 22, 16, 19.5);
+    outline.lineTo(16, -10.9);
+    outline.quadraticCurveTo(16, -11.7, 15.2, -11.7);
+    outline.lineTo(12.8, -11.7);
+    outline.quadraticCurveTo(12, -11.7, 12, -12.5);
+    outline.lineTo(12, -15.9);
+    outline.quadraticCurveTo(12, -16.7, 12.8, -16.7);
+    outline.lineTo(15.2, -16.7);
+    outline.quadraticCurveTo(16, -16.7, 16, -17.5);
+    outline.lineTo(16, -19.5);
+    outline.quadraticCurveTo(16, -22, 13.5, -22);
+    outline.lineTo(8.3, -22);
+    outline.quadraticCurveTo(7.5, -22, 7.5, -21.2);
+    outline.lineTo(7.5, -20.2);
+    outline.quadraticCurveTo(7.5, -19.4, 6.7, -19.4);
+    outline.lineTo(-6.7, -19.4);
+    outline.quadraticCurveTo(-7.5, -19.4, -7.5, -20.2);
+    outline.lineTo(-7.5, -21.2);
+    outline.quadraticCurveTo(-7.5, -22, -8.3, -22);
+    outline.lineTo(-13.5, -22);
+    outline.quadraticCurveTo(-16, -22, -16, -19.5);
+    outline.lineTo(-16, -17.5);
+    outline.quadraticCurveTo(-16, -16.7, -15.2, -16.7);
+    outline.lineTo(-12.8, -16.7);
+    outline.quadraticCurveTo(-12, -16.7, -12, -15.9);
+    outline.lineTo(-12, -12.5);
+    outline.quadraticCurveTo(-12, -11.7, -12.8, -11.7);
+    outline.lineTo(-15.2, -11.7);
+    outline.quadraticCurveTo(-16, -11.7, -16, -10.9);
+    outline.lineTo(-16, 19.5);
+    outline.quadraticCurveTo(-16, 22, -13.5, 22);
+    const slot = new T.Path();
+    slot.moveTo(-6, 16.2);
+    slot.lineTo(6, 16.2);
+    slot.quadraticCurveTo(7, 16.2, 7, 17.2);
+    slot.lineTo(7, 18.8);
+    slot.quadraticCurveTo(7, 19.8, 6, 19.8);
+    slot.lineTo(-6, 19.8);
+    slot.quadraticCurveTo(-7, 19.8, -7, 18.8);
+    slot.lineTo(-7, 17.2);
+    slot.quadraticCurveTo(-7, 16.2, -6, 16.2);
+    outline.holes.push(slot);
+    add(
+      carrier,
+      new T.ExtrudeGeometry(outline, {
+        depth: 1.84,
+        bevelSize: 0.08,
+        bevelThickness: 0.08,
+        bevelSegments: 2,
+        curveSegments: 5,
+      }),
+      white,
+      0,
+      0,
+      0.08,
+    );
+    for (const sign of [-1, 1]) {
+      for (const row of [-1, 1]) {
+        box(carrier, 5, 5, 4, padColor, sign * 6, row * 10, -2, 0.26);
+        box(carrier, 1.5, 6, 2.4, white, sign * 14.9, 6 + row * 7, 3.2, 0.4);
+        box(carrier, 5, 1.5, 2.4, white, sign * 10, 6 + row * 14.65, 3.2, 0.4);
+      }
+      box(carrier, 4, 12, 1.5, padColor, sign * 9, 5, 2.75, 0.26);
+      box(carrier, 7, 1.2, 2.4, white, 0, -14.2 + sign * 4.1, 3.2, 0.4);
+    }
+    box(carrier, 5, 5, 1.5, padColor, 0, -14.2, 2.75, 0.2);
+    batch(carrier);
+    // Pin numbering starts at the microSD end, seen from the lens. Mirror X on the display side.
+    const taps = [
+      [1, 1],
+      [-1, 0],
+      [1, 5],
+      [1, 3],
+      [1, 2],
+      [1, 1],
+    ];
+    const wireColors = [0x222633, 0xe23532, 0xf6b909, 0x119d76, 0x3765df, 0x283345];
+    const leads = taps.map(([side, pin], i) => {
+      const [x, y] = boardPin(side, pin);
+      const wire = cable(
+        world,
+        [
+          [0, 0, 0],
+          [0, 0, 1],
+          [0, 0, 2],
+        ],
+        wireColors[i],
+        0.32,
+      );
+      disc(board, 0.59, 0.56, silver, x, y, 1.15, 16);
+      return wire;
+    });
+    // With the original board and support rotated around Y, the lens stays exposed on the rear.
+    const labels = [
+      [sensor, [0, 0, 6.25], 'OV2640', 0.18, 0.23],
+      [board, [11, -8, 0.9], 'ESP32-CAM', 0.82, 0.71],
+      [support, [-11, -16, 0.85], 'База MB', 0.17, 0.73],
+      [carrier, [10, 20.65, 4.4], 'Накладка', 0.83, 0.27],
+      [display, [-8, 6, 4.45], 'OLED 0,96″', 0.18, 0.24],
+      [keypad, [0, 0, 4.3], 'Кнопка', 0.86, 0.79],
+      [support, [0, -21.45, 2.25], 'Micro-USB', 0.18, 0.76],
+      [display, [8, 6, 4.45], 'OLED 0,96″', 0.84, 0.22],
+      [carrier, [9, 20.65, 4.4], 'Накладка', 0.58, 0.18],
+    ];
+    function showLabel(i, mode, step, orbit) {
+      if (mode === 'split') return [0, 2, 5, 7, 8].includes(i);
+      if (Math.cos(orbit) < 0) return i === 0 || i === 1 || i === 2;
+      return i === 3 || i === 4 || i === 5 || i === 6;
+    }
+    function pose(index, how) {
+      const s = how === 'split' ? 0 : how === 'step' ? index : 6,
+        split = s === 0,
+        rear = how === 'back' || s === 1 || s === 2,
+        usb = s === 5;
+      const x = split ? -43 : s === 1 ? -19 : s === 2 ? -16 : 0,
+        z = split ? -19 : s === 1 ? -24 : s === 2 ? -16.9 : s === 3 || s === 4 ? -25 : -16.9;
+      const mbX = split ? -13 : s === 1 ? 16 : s === 2 ? -16 : 0,
+        mbZ = split ? -7 : s === 1 ? -14 : -4.8;
+      const lift = split ? 6 : s === 1 || s === 2 ? 14 : s === 3 ? 10 : 0,
+        faceX = split ? 13 : s === 1 ? 30 : s === 2 ? 23 : 0;
+      const displayX = split ? 42 : s === 1 ? 45 : s === 2 ? 36 : 0,
+        displayZ = lift + 4.05 + (s <= 2 ? 10 : 0);
+      return [
+        [x, 0, z, 0],
+        [x, -0.6, z + (split ? 5.3 : -2.55), 0],
+        [displayX, 6, displayZ, 0],
+        [displayX, -14.2, lift + 3.5 + (s <= 2 ? 10 : s === 3 ? 16 : 0), 0],
+        [mbX, 0, mbZ, 0],
+        [x, 0, z, 0],
+        [0, usbCenter - (usb ? 0 : 11), -7.1, 0],
+        [+(s >= 3), +(s >= 4), +usb, rear ? pi : split ? 0.19 : s === 3 ? -0.26 : s === 4 ? 0.3 : 0],
+        [faceX, 0, lift, +split],
+        [0],
+        split
+          ? [0, 0, 0, 97, 148]
+          : s === 1 || s === 2
+            ? s === 1
+              ? [13, 0, 0, 111, 142]
+              : [6, 0, -4, 99, 124]
+            : s === 3 || s === 4
+              ? [0, 0, -4, 87, 90]
+              : usb
+                ? [0, -12, -7, 109, 88]
+                : [0, 0, -8, 77, 78],
+      ];
+    }
+    function apply(s) {
+      carrier.position.fromArray(s[8]);
+      board.rotation.y = sensor.rotation.y = pins.rotation.y = support.rotation.y = pi * (1 - s[8][3]);
+      // Keep the leads attached while lifting the carrier or separating CAM from MB.
+      leads.forEach((wire, i) => {
+        const key = i >= 4,
+          progress = s[7][+key];
+        wire.visible = progress > 0.02;
+        if (!wire.visible) return;
+        const [side, pin] = taps[i],
+          [x, y] = boardPin(side, pin);
+        const a = new V(x, y, 1.4).applyQuaternion(board.quaternion).add(board.position);
+        const edge = -side * (14.15 + [0.17, 0, 0.12, 0.91, 1.28, 0.96][i]);
+        const points = [a, new V(edge, y, a.z - 0.38), new V(edge, y, a.z + 2), new V(edge, y, -12)];
+        if (!key) {
+          const b = new V((i - 1.5) * 2.54, 11.98, -0.55).add(display.position);
+          const row = 16.9 + [0.25, 0.55, 1.55, 1.05][i];
+          points.push(
+            new V(edge, row - 3, -3.3),
+            new V(edge * 0.87, row, -1.6),
+            new V(b.x, row, -1.2),
+            new V(b.x, b.y, carrier.position.z + 0.7),
+            b,
+          );
+        } else {
+          const b = new V(-3.66, i === 4 ? 2 : -2, 0).add(keypad.position);
+          const row = -14.2 + (i === 4 ? 1.25 : -1.25);
+          points.push(
+            new V(edge, row, -3),
+            new V(-13.5, row, carrier.position.z + 2.3),
+            new V(-10, row, carrier.position.z + 3.2),
+            b,
+          );
+        }
+        wire.geometry.dispose();
+        wire.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(points), 64, 0.32, 9, false);
+        wire.geometry.setDrawRange(0, Math.round(progress * 64) * 54);
+      });
+    }
+    return { pose, apply, labels, showLabel };
   }
   // Mini uses the coordinate system of case.py, centred halfway through the closed frame.
   function miniAssembly() {
@@ -849,7 +1053,7 @@ window.mountViewer = function (view, id) {
     }
     return { pose, apply, labels, showLabel };
   }
-  const mini = D ? miniAssembly() : null;
+  const assembly = C ? compactAssembly() : D ? miniAssembly() : null;
   [board, sensor, display, keypad, support, pins, plug].forEach(batch);
   function shadow(parent, size, opacity = 0.32) {
     const face = print(
@@ -874,11 +1078,11 @@ window.mountViewer = function (view, id) {
     face.material.depthWrite = false;
     return [face, parent];
   }
-  const shadows = D
+  const shadows = stacked
     ? []
-    : [shadow(board, B ? 54 : C ? 49 : 38), ...(!B ? [shadow(display, 44, 0.27), shadow(keypad, 16, 0.35)] : [])];
-  const leaders = D
-    ? mini.labels
+    : [shadow(board, B ? 54 : 38), ...(!B ? [shadow(display, 44, 0.27), shadow(keypad, 16, 0.35)] : [])];
+  const leaders = stacked
+    ? assembly.labels
     : B
       ? [
           [sensor, [0, 0, 7.4], 'Камера', 0.22, 0.23],
@@ -886,8 +1090,8 @@ window.mountViewer = function (view, id) {
           [display, [-13, -6, 0], 'Round 1,28″', 0.18, 0.73],
         ]
       : [
-          [sensor, [0, 0, camZ + 6], C ? 'OV2640' : 'Камера Sense', 0.18, 0.22],
-          [board, [-rail, -6, 0.82], C ? 'ESP32-CAM' : 'ESP32-S3', 0.14, 0.73],
+          [sensor, [0, 0, camZ + 6], 'Камера Sense', 0.18, 0.22],
+          [board, [-rail, -6, 0.82], 'ESP32-S3', 0.14, 0.73],
           [display, [11, 5, 1.89], 'OLED 0,96″', 0.84, 0.23],
           [keypad, [0, 0, 4.4], 'Кнопка', 0.82, 0.72],
         ];
@@ -899,8 +1103,8 @@ window.mountViewer = function (view, id) {
     view.append(el);
     r.push(el);
   });
-  let angle = D ? -0.53 : B ? 0.62 : 0.48,
-    elev = D ? 0.29 : B ? 0.63 : 0.99,
+  let angle = C ? -0.575 : D ? -0.53 : B ? 0.62 : 0.48,
+    elev = C ? 0.255 : D ? 0.29 : B ? 0.63 : 0.99,
     zoom = 1,
     spinning = false,
     hasLabels = true,
@@ -918,7 +1122,7 @@ window.mountViewer = function (view, id) {
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function pose(index, how) {
-    if (D) return mini.pose(index, how);
+    if (stacked) return assembly.pose(index, how);
     const split = how === 'split',
       guided = how === 'step',
       all = how === 'full';
@@ -927,17 +1131,17 @@ window.mountViewer = function (view, id) {
     const connected = all || (index >= (B ? 2 : 1) && guided);
     const lift = connected ? 0 : B ? 11 : 9;
     const padLift = guided && index < 3 ? 6 : gap * 6;
-    const plugIn = guided && index >= (C ? 5 : 4);
+    const plugIn = guided && index >= 4;
     return [
       [...base, 0],
-      [base[0] - (connected ? 0 : B ? 0 : 2), base[1] + (C ? -0.6 : 1.65), base[2] + (C ? 1.97 : 3.75) + lift, 0],
+      [base[0] - (connected ? 0 : B ? 0 : 2), base[1] + 1.65, base[2] + 3.75 + lift, 0],
       B
         ? [0, 0, base[2] - 9.4 - ((guided && index < 3) || split ? 10 : 0), 0]
         : [dsp[0] + gap * 3, dsp[1] + gap * 2, dsp[2] + ((guided && index < 2) || split ? 4 : 0), 0.045],
       [pad[0] + gap * 3, pad[1] - gap * 2, pad[2] + padLift, -0.13],
       [base[0], base[1], base[2] - 8.5 - (split || (guided && index < (B ? 3 : 4)) ? (B ? 10 : 12) : 0), 0],
       [base[0], base[1], base[2] - (B && (split || (guided && index < 1)) ? 4 : 0), 0],
-      [base[0], base[1] + usbCenter - (plugIn ? 0 : 9), base[2] + 2.13 - (C ? 8.5 : 0), 0],
+      [base[0], base[1] + usbCenter - (plugIn ? 0 : 9), base[2] + 2.13, 0],
       [
         all || (guided && index >= 2) ? 1 : 0,
         all || (guided && index >= 3) ? 1 : 0,
@@ -952,7 +1156,7 @@ window.mountViewer = function (view, id) {
       g.position.fromArray(s[i]);
       g.rotation.z = s[i][3];
     });
-    if (D) mini.apply(s);
+    if (stacked) assembly.apply(s);
     if (B) display.rotation.x = pi;
     plug.visible = s[7][2] > 0.02;
     plug.scale.setScalar(Math.max(0.01, s[7][2]));
@@ -961,7 +1165,7 @@ window.mountViewer = function (view, id) {
       obj.position.copy(parent.position);
       obj.position.x += 1;
       obj.position.y += 1;
-      obj.position.z = B ? s[4][2] - 4 : C ? -10 : -3;
+      obj.position.z = B ? s[4][2] - 4 : -3;
     });
     connections.forEach(({ mesh, from, to }, i) => {
       const progress = s[7][+(i >= 4)];
@@ -982,7 +1186,7 @@ window.mountViewer = function (view, id) {
           : [
               a,
               a.clone().add(new V(-1, -3, 3)),
-              new V(a.x < root[0] ? a.x - 2 : root[0] + bW * 0.51, (C ? -21 : -16) - (i - 4) * 2, 5),
+              new V(a.x < root[0] ? a.x - 2 : root[0] + bW * 0.51, -16 - (i - 4) * 2, 5),
               new V(0, -18 - (i - 4) * 2.3, 3),
               b,
             ];
@@ -1010,22 +1214,22 @@ window.mountViewer = function (view, id) {
       if (f >= 1) from = null;
       else redraw();
     }
-    const target = D ? new V(...state[10]) : new V(0, B ? 0 : 2, B ? -2 : 2);
-    const complete = D ? 0 : state[7][3];
+    const target = stacked ? new V(...state[10]) : new V(0, B ? 0 : 2, B ? -2 : 2);
+    const complete = stacked ? 0 : state[7][3];
     const pitch = clamp(elev + (B ? -1.68 : 0.36) * complete, -1.55, 1.55);
-    const orbit = D ? angle + state[7][3] : angle - (B ? 0.51 : 0.43) * complete;
+    const orbit = stacked ? angle + state[7][3] : angle - (B ? 0.51 : 0.43) * complete;
     cam.position
       .set(
         Math.sin(orbit) * Math.cos(pitch),
-        D ? Math.sin(pitch) : -Math.cos(orbit) * Math.cos(pitch),
-        D ? Math.cos(orbit) * Math.cos(pitch) : Math.sin(pitch),
+        stacked ? Math.sin(pitch) : -Math.cos(orbit) * Math.cos(pitch),
+        stacked ? Math.cos(orbit) * Math.cos(pitch) : Math.sin(pitch),
       )
       .multiplyScalar(145)
       .add(target);
     cam.lookAt(target);
-    const span = D
+    const span = stacked
       ? Math.max(state[10][3], (state[10][4] * H) / W)
-      : Math.max((((B ? 60 : C ? 78 : 67) * H) / W) * 1.2, B ? 66 : C ? 73 : 64);
+      : Math.max((((B ? 60 : 67) * H) / W) * 1.2, B ? 66 : 64);
     const size = span / (zoom * 2);
     cam.left = (-size * W) / H;
     cam.right = (size * W) / H;
@@ -1039,9 +1243,10 @@ window.mountViewer = function (view, id) {
     const visible = hasLabels && !spinning && zoom <= 1.19 && W > 515 && complete < 0.5;
     labelLayer.style.display = visible ? '' : 'none';
     leaders.forEach(([g, point, name, x, y, el], i) => {
-      const show = visible && (!D || mini.showLabel(i, mode, step, orbit));
+      const show = visible && (!stacked || assembly.showLabel(i, mode, step, orbit));
       el.hidden = !show;
-      if (D) for (const item of [2 * i, 2 * i + 1]) labelLayer.children[item].style.display = show ? '' : 'none';
+      if (stacked)
+        for (const item of [2 * i, 2 * i + 1]) labelLayer.children[item].style.display = show ? '' : 'none';
       if (!show) return;
       const vec = new V(...point).applyMatrix4(g.matrixWorld).project(cam),
         ax = ((vec.x + 1) * W) / 2,
@@ -1064,7 +1269,7 @@ window.mountViewer = function (view, id) {
   }
   function change(index, how, replay = false) {
     const prev = mode;
-    if (D && how === 'step' && !replay) reset();
+    if (stacked && how === 'step' && !replay) reset();
     step = index;
     mode = how;
     spinning = false;
@@ -1087,8 +1292,8 @@ window.mountViewer = function (view, id) {
   }
   function reset() {
     zoom = 1;
-    angle = D ? -0.53 : B ? 0.62 : 0.48;
-    elev = D ? 0.29 : B ? 0.63 : 0.99;
+    angle = C ? -0.575 : D ? -0.53 : B ? 0.62 : 0.48;
+    elev = C ? 0.255 : D ? 0.29 : B ? 0.63 : 0.99;
     spinning = false;
     sync();
     redraw();
@@ -1097,7 +1302,7 @@ window.mountViewer = function (view, id) {
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.mode) {
-      if (D) reset();
+      if (stacked) reset();
       change(step, b.dataset.mode, b.dataset.mode === mode);
       return;
     }
@@ -1199,7 +1404,7 @@ window.mountViewer = function (view, id) {
   change(0, mode);
   return {
     step(index, replay = false) {
-      change(index, index ? 'step' : B || D ? 'split' : 'full', replay);
+      change(index, index ? 'step' : B || stacked ? 'split' : 'full', replay);
     },
     dispose() {
       clean.abort();

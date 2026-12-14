@@ -42,11 +42,38 @@ const fs = require('node:fs');
       if (id === 'D') {
         assert.equal(await page.locator('#battery').count(), 0);
         assert.equal(await page.locator('.part').count(), 7);
+      } else if (!(await page.isChecked('#battery'))) await page.click('.toggle');
+      if (id === 'C') {
+        assert.match(await page.textContent('.compact-files'), /54,4 мм/);
+        const template = await page.locator('.compact-files a[href$="size.html"]').getAttribute('href');
+        const sheet = await browser.newPage({ viewport: { width: 320, height: 720 } });
+        await sheet.goto(new URL(template, address).href);
+        assert(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        for (const [measurement, expected] of [
+          ['21,7', '34,2'],
+          ['22.5', '35,0'],
+          ['', 'Введите'],
+        ]) {
+          await sheet.fill('#depth', measurement);
+          assert((await sheet.textContent('output')).includes(expected));
+        }
+        await sheet.setViewportSize({ width: 1000, height: 1100 });
+        await sheet.emulateMedia({ media: 'print' });
+        // The centreline of the printed rectangle is the nominal size. The ink adds 0.34 mm.
+        const face = await sheet.locator('#outline').evaluate((el) => el.getBoundingClientRect().toJSON());
+        for (const [key, mm] of [
+          ['width', 32],
+          ['height', 44],
+        ])
+          assert(Math.abs((face[key] * 25.4) / 96 - mm) < 0.05);
+        await sheet.close();
+      }
+      if (id === 'D' || id === 'C') {
         await page.click('[data-mode=back]');
         assert.equal(await page.getAttribute('[data-mode=back]', 'aria-pressed'), 'true');
         await page.click('[data-mode=full]');
         const files = page.locator('.mini-files a[download]');
-        assert.equal(await files.count(), 5);
+        assert.equal(await files.count(), id === 'C' ? 2 : 5);
         for (const link of await files.all()) {
           const path = await link.getAttribute('href');
           assert(fs.existsSync(path), path);
@@ -57,7 +84,7 @@ const fs = require('node:fs');
           assert.equal(download.suggestedFilename(), path.split('/').pop());
           assert(fs.readFileSync(await download.path()).equals(fs.readFileSync(path)), path);
         }
-      } else if (!(await page.isChecked('#battery'))) await page.click('.toggle');
+      }
       assert.equal((await page.textContent('.sum')).replace(/\D/g, ''), total);
       for (let j = 0; j < 6; j++) {
         await page.click('[data-step="' + j + '"]');

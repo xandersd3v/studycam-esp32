@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudyCam C · Проверка размеров 1∶1</title>
+    <link rel="icon" href="../../site/mark.svg" />
+    <style>
+      :root {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: #132542;
+        background: #f3f6fb;
+        --blue: #2556df;
+        --rule: #dae3f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 922px;
+        padding: 24px;
+      }
+      nav,
+      header,
+      .calc,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      button,
+      a,
+      input {
+        font: inherit;
+        font-weight: 600;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        color: white;
+        background: var(--blue);
+        border-radius: 10px;
+        padding: 10px 20px;
+      }
+      main {
+        border-radius: 20px;
+        padding: 34px;
+        background: white;
+        border: 1px solid var(--rule);
+        margin: 22px 0;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 34px);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      b {
+        color: #172f54;
+      }
+      header span {
+        font-weight: 700;
+        color: var(--blue);
+      }
+      p,
+      li {
+        color: #475977;
+        font-size: 15px;
+      }
+      p {
+        margin-top: 8px;
+      }
+      .views {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 24px 0 16px;
+        border-block: 1px solid var(--rule);
+        padding: 20px 0;
+        gap: 10px;
+      }
+      figure {
+        text-align: center;
+      }
+      figcaption {
+        font-weight: 650;
+        font-size: 16px;
+      }
+      svg {
+        width: 100%;
+        display: block;
+        margin: auto;
+        max-width: 400px;
+      }
+      svg * {
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      svg text {
+        font-family: Arial, sans-serif;
+        font-size: 3.2px;
+        fill: #142b52;
+        text-anchor: middle;
+        stroke: none;
+      }
+      svg .dim {
+        stroke: #36568a;
+        stroke-width: 0.26;
+        fill: none;
+      }
+      svg .part {
+        stroke: #173964;
+        stroke-width: 0.34;
+        fill: #e0ebff;
+      }
+      svg .strong {
+        font-weight: bold;
+        fill: #1d4acd;
+      }
+      .legend svg {
+        width: 60mm;
+        max-width: 100%;
+        margin: 0;
+      }
+      .legend {
+        justify-content: start;
+        gap: 20px;
+      }
+      .calc {
+        background: #f0f5ff;
+        border-radius: 14px;
+        margin-top: 24px;
+        padding: 18px 20px;
+        gap: 12px;
+      }
+      .calc h2,
+      .calc p {
+        width: 100%;
+        margin: 0;
+      }
+      label {
+        font-size: 15px;
+      }
+      input {
+        width: 83px;
+        border: 1px solid #94aada;
+        border-radius: 7px;
+        padding: 6px;
+        background: white;
+        color: #132542;
+        margin: 0 5px;
+      }
+      output {
+        font-size: 18px;
+        color: var(--blue);
+        font-weight: 700;
+      }
+      ul {
+        padding-left: 20px;
+        margin: 14px 0 0;
+      }
+      li + li {
+        margin-top: 7px;
+      }
+      footer {
+        margin-top: 24px;
+      }
+      @media screen and (max-width: 660px) {
+        body {
+          padding: 14px;
+        }
+        nav,
+        header,
+        .legend {
+          gap: 8px;
+        }
+        main {
+          padding: 18px;
+          margin-top: 14px;
+        }
+        .views {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .calc {
+          padding: 14px;
+        }
+        label {
+          display: block;
+        }
+        input {
+          margin-left: 0;
+        }
+        button {
+          padding: 8px 10px;
+        }
+        nav {
+          font-size: 14px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      @media print {
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        nav,
+        .calc {
+          display: none;
+        }
+        body,
+        main {
+          width: 180mm;
+          max-width: none;
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+        body,
+        :root {
+          background: #fff;
+        }
+        h1 {
+          font-size: 20pt;
+        }
+        p,
+        li {
+          font-size: 11pt;
+        }
+        .views {
+          grid-template-columns: 1fr 1fr;
+          gap: 2mm;
+          margin: 6mm 0 3mm;
+          padding: 5mm 0;
+        }
+        .views svg {
+          width: 80mm;
+          height: 84mm;
+          max-width: none;
+        }
+        .legend svg {
+          width: 60mm;
+          height: 15mm;
+        }
+        footer {
+          margin-top: 7mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../../index.html#build/C">← К сборке C</a
+      ><button type="button" onclick="window.print()">Печать 1∶1</button>
+    </nav>
+    <main>
+      <header>
+        <h1>StudyCam C</h1>
+        <span>32 × 44 × 34,2 мм</span>
+      </header>
+      <p>
+        Для примерки распечатайте лист А4 с масштабом <b>100 %</b>. Отключите подгонку по размеру страницы и
+        колонтитулы. На экране масштаб зависит от устройства.
+      </p>
+      <div class="views">
+        <figure>
+          <figcaption>Вид со стороны экрана</figcaption>
+          <svg
+            viewBox="0 0 80 84"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Лицевая сторона 32 на 44 мм. Диагональ прямоугольника 54,4 мм"
+          >
+            <g class="dim">
+              <circle cx="40" cy="40" r="27.20294" stroke-dasharray="1 1" stroke="#2059e3" />
+              <path
+                d="M24 15V8M56 15V8M24 9H56M21 18H7M21 62H7M8 18V62M23 10l2 -2m30 2l2 -2M7 19l2 -2M7 63l2 -2"
+              />
+              <text x="40" y="7">32 мм</text>
+              <text transform="translate(6 40)rotate(-90)">44 мм</text>
+            </g>
+            <g class="part">
+              <rect id="outline" x="24" y="18" width="32" height="44" rx="2.5" fill="#f8fbff" />
+              <rect x="26.35" y="20.6" width="27.3" height="26.8" rx=".7" />
+              <rect x="28.8" y="29" width="22.4" height="11.1" fill="white" rx=".5" />
+              <g fill="white">
+                <circle cx="36.19" cy="22" r=".56" />
+                <circle cx="38.73" cy="22" r=".56" />
+                <circle cx="41.27" cy="22" r=".56" />
+                <circle cx="43.81" cy="22" r=".56" />
+              </g>
+              <rect x="37" y="51.2" width="6" height="6" rx=".4" />
+              <circle cx="40" cy="54.2" r="1.85" fill="white" />
+              <text x="40" y="35.5">OLED</text>
+              <path d="M32.5 62v-2.6h15V62" fill="white" />
+            </g>
+            <path d="M24 18L56 62" stroke="#2454da" stroke-width=".38" stroke-dasharray="1.25 1" />
+            <text x="40" y="74" class="strong">Ø ≈ 54,4 мм</text>
+            <text x="40" y="80">По углам прямоугольника</text>
+          </svg>
+        </figure>
+        <figure>
+          <figcaption>Профиль с объективом</figcaption>
+          <svg
+            viewBox="0 0 80 84"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="21,7 мм от объектива до обратной стороны базы MB плюс 12,5 мм на накладку, крепления и экран"
+          >
+            <g class="dim">
+              <path d="M22.9 33V8m34.2 12V8M22.9 9h34.2M21.9 10l2 -2m32.2 2l2 -2" />
+              <text x="40" y="7">34,2 мм</text>
+              <path stroke-dasharray="1 1" d="M22.9 18H57.1V62H22.9Z" />
+            </g>
+            <g class="part">
+              <path d="M22.9 36h5v-.7h3V45h-3v-1h-5Z" fill="#57769e" />
+              <rect x="30.9" y="19.75" width="1.6" height="40.5" />
+              <rect x="32.5" y="38" width="10.5" height="17" fill="#f6f9fd" />
+              <rect x="32.5" y="55.7" width="4.5" height="4" fill="#f6f9fd" />
+              <rect x="40" y="55" width="3" height="6.4" fill="#c5d6eb" />
+              <rect x="43" y="20" width="1.6" height="40" />
+              <path
+                d="M44.6 27.5h4v5h-4zM44.6 47.5h4v5h-4zM50.6 29h1.5v12h-1.5zM50.6 51.7h1.5v5h-1.5z"
+                fill="#b1c9ea"
+              />
+              <rect x="48.6" y="18" width="2" height="44" fill="#f4f8ff" />
+              <rect x="52.1" y="20.6" width="5" height="26.8" />
+              <path d="M52.1 51.2h2.8v1.2h1.5v3.6h-1.5v1.2h-2.8z" />
+              <g class="dim">
+                <path d="M31.7 25h-9l-2 -2h-6M43.8 23V16H39M56.2 25h5l3 -3H69M55 54h13" />
+                <text x="13.5" y="21.5">CAM</text>
+                <text x="39" y="15">MB</text>
+                <text x="68" y="20.5">OLED</text>
+                <text x="68" y="52">Кнопка</text>
+                <path d="M22.9 43V69M44.6 61V69M57.1 58V69M22.9 67H57.1M21.9 68l2 -2m19.7 2l2 -2m10.5 2l2 -2" />
+              </g>
+            </g>
+            <text class="strong" x="33.75" y="72">21,7</text>
+            <text class="strong" x="50.85" y="72">12,5</text>
+            <text x="40" y="80">Без проводов и штекера</text>
+          </svg>
+        </figure>
+      </div>
+      <div class="legend">
+        <svg
+          viewBox="0 0 60 15"
+          aria-label="Контрольный отрезок 50 мм"
+          role="img"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M5 9H55M5 3V9M15 5V9M25 5V9M35 5V9M45 5V9M55 3V9"
+            stroke="#1b3862"
+            fill="none"
+            stroke-linecap="butt"
+            stroke-width=".35"
+          />
+          <text x="5" y="13">0</text>
+          <text x="30" y="13">50 мм</text>
+          <text x="55" y="13">50</text>
+        </svg>
+        <p>Проверьте линейкой отрезок между крайними рисками.</p>
+      </div>
+      <section class="calc">
+        <h2>Толщина с вашей базой</h2>
+        <p>Измерьте расстояние от края объектива до обратной стороны текстолита MB.</p>
+        <label for="depth"
+          >Ваш замер, мм &nbsp;<input
+            id="depth"
+            type="text"
+            inputmode="decimal"
+            maxlength="6"
+            value="21,7" /></label
+        ><output for="depth" id="total">Сборка ≈ 34,2 мм</output>
+      </section>
+      <footer>
+        <h2>Перед печатью накладки</h2>
+        <ul>
+          <li>
+            Примерьте короткую базу MB 27 × 40 мм с Micro-USB посередине. Для OLED нужен модуль 27,3 × 26,8 × 5 мм
+            без гребёнки. Кнопка занимает 6 × 6 мм.
+          </li>
+          <li>
+            К расстоянию от объектива до обратной стороны MB прибавьте 12,5 мм на проставки, накладку и экран.
+            Чтобы уложиться в 35 мм, замер должен быть не больше 22,5 мм.
+          </li>
+          <li>
+            При проставках 4 мм припой на MB может выступать до 3 мм. Сами проставки крепите на свободных участках
+            платы. Проверьте свободный ход проводов и место под штекер. Пауэрбанк подключается отдельно.
+          </li>
+        </ul>
+        <p>Чертёж показывает расчётные габариты. Физическая сборка пока не проверена.</p>
+      </footer>
+    </main>
+    <script>
+      const depth = document.getElementById('depth');
+      const total = document.getElementById('total');
+      depth.addEventListener('input', () => {
+        const raw = depth.value.trim().replace(',', '.');
+        const mm = Number(raw);
+        total.textContent =
+          /^\d+(?:\.\d+)?$/.test(raw) && mm > 0
+            ? 'Сборка ≈ ' +
+              (mm + 12.5).toLocaleString('ru-RU', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) +
+              ' мм'
+            : 'Введите замер в мм';
+      });
+    </script>
+  </body>
+</html>

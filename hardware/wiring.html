@@ -174,51 +174,62 @@ html.embed .drawing{overflow:visible}
 <article id="c">
  <header>
   <div class="label">C &nbsp; / &nbsp; ESP32-CAM AI THINKER &nbsp; · &nbsp; 6 ПРОВОДОВ</div>
-  <h1>ESP32-CAM, OLED и USB-плата</h1>
-  <p>Отключи USB и сними ESP32-CAM с подставки MB. Оставь слот microSD пустым. Порядок выводов на схеме условный. Сверяй подписи на платах и используй GND рядом с 5V.</p>
+  <h1>Компактная ESP32-CAM с экраном спереди</h1>
+  <p>Смотри в открытый объектив. Антенна вверху, слот microSD внизу. При взгляде со стороны экрана ряды зеркально меняются местами. Расположение контактов OLED зависит от модуля. Сверяй подписи на обеих платах.</p>
   <div class="mobile">Проведи по схеме влево, чтобы увидеть её целиком.</div>
  </header>
  <div class="drawing" tabindex="0" aria-label="Схема C с горизонтальной прокруткой">
  <svg viewBox="0 0 940 550" role="img" aria-labelledby="titleC descC">
-  <title id="titleC">Подключение дисплея SSD1306 и кнопки к ESP32-CAM</title>
-  <desc id="descC">3V3 к VCC, IO13 к SDA, IO14 к SCL, GND к GND дисплея. Кнопка между IO12 и GND. Питание от USB через MB.</desc>
-  <rect class="board" x="28" y="26" width="258" height="330" rx="10"/>
-  <text x="47" y="58" class="title silk">ESP32-CAM</text>
-  <text x="47" y="81" class="aqua">AI Thinker · OV2640</text>
-  <path d="M47 96H267" stroke="#648994"/>
-  <g class="dim aqua"><text x="47" y="126">Питание</text><text x="47" y="176">GPIO13</text><text x="47" y="226">GPIO14</text><text x="47" y="276">Общий</text><text x="47" y="331">GPIO12</text></g>
-  <g class="port silk" text-anchor="end"><text x="265" y="126">3V3</text><text x="265" y="176">IO13</text><text x="265" y="226">IO14</text><text x="265" y="276">GND</text><text x="265" y="331">IO12</text></g>
-  <rect class="part" x="654" y="26" width="258" height="270" rx="10"/>
-  <text x="674" y="58" class="title">OLED SSD1306</text>
-  <text x="674" y="81" class="dim">128 × 64 · I²C · 0x3C / 0x3D</text>
-  <path class="axis" d="M674 96H892"/>
-  <g class="port"><text x="674" y="126">VIN / VCC</text><text x="674" y="176">SDA</text><text x="674" y="226">SCL</text><text x="674" y="276">GND</text></g>
-  <g class="net pos" tabindex="0"><path d="M286 120H654"/><circle cx="286" cy="120" r="5"/><circle cx="654" cy="120" r="5"/><text x="470" y="110" text-anchor="middle">3,3 В</text></g>
-  <g class="net data" tabindex="0"><path d="M286 170H654"/><circle cx="286" cy="170" r="5"/><circle cx="654" cy="170" r="5"/><text x="470" y="160" text-anchor="middle">Данные I²C</text></g>
-  <g class="net clk" tabindex="0"><path d="M286 220H654"/><circle cx="286" cy="220" r="5"/><circle cx="654" cy="220" r="5"/><text x="470" y="210" text-anchor="middle">Тактовый сигнал I²C</text></g>
-  <g class="net neg" tabindex="0"><path d="M286 270H654M586 270V325H492"/><circle cx="286" cy="270" r="5"/><circle cx="654" cy="270" r="5"/><circle cx="492" cy="325" r="5"/><rect x="581" y="265" width="10" height="10" rx="5"/><text x="470" y="260" text-anchor="middle">Общая земля</text></g>
-  <g class="net input" tabindex="0"><path d="M286 325H448M448 325L484 303"/><circle cx="286" cy="325" r="5"/><circle cx="448" cy="325" r="5"/><text x="365" y="315" text-anchor="middle">Вход</text></g>
-  <text x="470" y="354" text-anchor="middle" font-weight="bold">Кнопка без фиксации</text>
-  <text x="654" y="330" class="dim">При нажатии IO12 замыкается</text><text x="654" y="350" class="dim">на GND. Подтяжка встроена.</text>
-  <rect class="optional" x="28" y="380" width="884" height="148" rx="10"/>
-  <text x="47" y="405" class="head">ВИД СБОКУ &nbsp; / &nbsp; ПАЙКА СО СТОРОНЫ КАМЕРЫ</text>
-  <rect class="board" x="59" y="433" width="272" height="33" rx="5"/>
-  <text x="195" y="455" text-anchor="middle" class="silk" font-weight="bold">ESP32-CAM</text>
-  <path d="M86 466V486M304 466V486" stroke="#a26623" stroke-width="6"/>
-  <path d="M86 484V475M304 484V475" stroke="#123b49" stroke-width="14"/>
-  <rect x="59" y="484" width="272" height="32" class="part" rx="5"/>
-  <text x="195" y="506" text-anchor="middle" font-weight="bold">ESP32-CAM-MB</text>
-  <g class="net data" tabindex="0"><path d="M86 433V419H42M304 433V419H349"/><circle cx="86" cy="433" r="5"/><circle cx="304" cy="433" r="5"/><text x="368" y="427">К OLED и кнопке</text></g>
-  <text x="368" y="458" class="dim">Нижние штырьки вставь в гнёзда MB. Сверь 5V и GND.</text>
-  <g class="net clk" tabindex="0"><path d="M331 500H628M344 493L332 500L344 507"/><text x="480" y="492" text-anchor="middle">USB · 5 В</text></g>
-  <rect x="628" y="477" width="264" height="39" class="part" rx="6"/>
-  <text x="760" y="502" font-weight="bold" text-anchor="middle">Компьютер или пауэрбанк</text>
+  <title id="titleC">ESP32-CAM со стороны объектива, экран и кнопка на обратной стороне</title>
+  <desc id="descC">Считай снизу от короткого края с microSD. Слева первый контакт 3V3 идёт на VCC экрана. Справа второй GND идёт на общую землю, третий IO12 на кнопку, четвёртый IO13 на SDA, шестой IO14 на SCL. Подключи питание к micro-USB на MB.</desc>
+  <text class="head" x="43" y="30">ВИД СО СТОРОНЫ ОБЪЕКТИВА</text>
+  <text class="head" x="663" y="30">ВЫВОДЫ ДИСПЛЕЯ</text>
+  <rect class="board" x="43" y="47" width="270" height="340" rx="10"/>
+  <text x="178" y="77" text-anchor="middle" class="aqua">↑ Антенна сверху</text>
+  <path d="M66 91H290" stroke="#648994"/>
+  <g class="dim aqua"><text x="59" y="119">GND/R</text><text x="59" y="151">U0T</text><text x="59" y="183">U0R</text><text x="59" y="215">VCC</text><text x="59" y="247">GND</text><text x="59" y="279">IO0</text><text x="59" y="311">IO16</text></g>
+  <g class="dim aqua" text-anchor="end"><text x="296" y="119">IO4</text><text x="296" y="151">IO2</text><text x="296" y="215">IO15</text><text x="296" y="343">5V</text></g>
+  <g fill="#587786" stroke="#183744" stroke-width="1.5">
+   <circle cx="43" cy="113" r="4.5"/><circle cx="43" cy="145" r="4.5"/><circle cx="43" cy="177" r="4.5"/><circle cx="43" cy="209" r="4.5"/><circle cx="43" cy="241" r="4.5"/><circle cx="43" cy="273" r="4.5"/><circle cx="43" cy="305" r="4.5"/>
+   <circle cx="313" cy="113" r="4.5"/><circle cx="313" cy="145" r="4.5"/><circle cx="313" cy="209" r="4.5"/><circle cx="313" cy="337" r="4.5"/>
+  </g>
+  <text x="59" y="343" class="port silk">3V3</text>
+  <g class="port silk" text-anchor="end"><text x="296" y="183">IO14</text><text x="296" y="247">IO13</text><text x="296" y="279">IO12</text><text x="296" y="311">GND</text></g>
+  <rect x="138" y="163" width="80" height="80" rx="10" fill="#0a242f" stroke="#6ba2a8"/>
+  <circle cx="178" cy="203" r="32" fill="#183e4d" stroke="#6ba2a8"/>
+  <circle cx="178" cy="203" r="22" fill="#09202a"/><circle cx="169" cy="194" r="5" fill="#9fe5d7"/>
+  <text x="178" y="268" class="aqua" text-anchor="middle">OV2640</text>
+  <text x="178" y="372" class="silk" text-anchor="middle">microSD пусто ↓</text>
+  <rect class="part" x="663" y="47" width="251" height="316" rx="10"/>
+  <text x="681" y="79" class="title">OLED SSD1306</text>
+  <text x="681" y="104" class="dim">128 × 64 · I²C · 0x3C / 0x3D</text>
+  <text x="681" y="129" class="dim">Контакты сверху ↑</text>
+  <path class="axis" d="M681 145H895"/>
+  <g class="port"><text x="681" y="183">SCL / SCK</text><text x="681" y="247">SDA</text><text x="681" y="311">GND</text><text x="681" y="343">VCC / VIN</text></g>
+  <text class="head" x="487" y="78" text-anchor="middle">ПАЙКА НА ESP32-CAM</text>
+  <text class="dim" x="487" y="106" text-anchor="middle">Считай контакты снизу.</text>
+  <text class="dim" x="487" y="130" text-anchor="middle">Провода идут по бокам к экрану.</text>
+  <g class="net clk" tabindex="0"><path d="M313 177H663"/><circle cx="313" cy="177" r="5"/><circle cx="663" cy="177" r="5"/><text x="487" y="169" text-anchor="middle">Справа 6-й · такт I²C</text></g>
+  <text class="dim" x="487" y="204" text-anchor="middle">5-й пропусти</text>
+  <g class="net data" tabindex="0"><path d="M313 241H663"/><circle cx="313" cy="241" r="5"/><circle cx="663" cy="241" r="5"/><text x="487" y="233" text-anchor="middle">Справа 4-й · данные I²C</text></g>
+  <g class="net input" tabindex="0"><path d="M313 273H479L511 254"/><circle cx="313" cy="273" r="5"/><circle cx="479" cy="273" r="5"/><text x="391" y="265" text-anchor="middle">Справа 3-й</text><text x="595" y="266" text-anchor="middle">Кнопка</text></g>
+  <g class="net neg" tabindex="0"><path d="M313 305H663M596 305V273H523"/><circle cx="313" cy="305" r="5"/><circle cx="663" cy="305" r="5"/><circle cx="523" cy="273" r="5"/><rect x="591" y="300" width="10" height="10" rx="5"/><text x="447" y="297" text-anchor="middle">Справа 2-й · общая земля</text></g>
+  <g class="net pos" tabindex="0"><path d="M43 337H19V403H618V337H663"/><circle cx="43" cy="337" r="5"/><circle cx="663" cy="337" r="5"/><text x="468" y="393" text-anchor="middle">Слева 1-й · питание 3,3 В</text></g>
+  <text x="468" y="342" text-anchor="middle" class="dim">5V оставь для MB</text>
+  <text x="663" y="390" class="dim">Кнопка без фиксации</text>
+  <rect class="optional" x="19" y="420" width="895" height="116" rx="9"/>
+  <text x="34" y="445" class="head">ПОРЯДОК СЛОЁВ &nbsp; / &nbsp; ОТ ОБЪЕКТИВА К ЭКРАНУ</text>
+  <text x="891" y="445" class="dim" text-anchor="end">Модель 32 × 44 × 34,2 мм</text>
+  <g class="part"><rect x="34" y="458" width="188" height="63" rx="6"/><rect x="258" y="458" width="188" height="63" rx="6"/><rect x="482" y="458" width="188" height="63" rx="6"/><rect x="706" y="458" width="192" height="63" rx="6"/></g>
+  <g font-weight="bold" text-anchor="middle"><text x="128" y="483">ESP32-CAM</text><text x="352" y="483">Короткая MB</text><text x="576" y="483">Изоляция пайки</text><text x="802" y="483">OLED спереди</text></g>
+  <g class="dim" text-anchor="middle"><text x="128" y="506">Объектив открыт</text><text x="352" y="506">micro-USB ↓ 5 В</text><text x="576" y="506">Накладка 32 × 44 мм</text><text x="802" y="506">Кнопка под ним</text></g>
+  <g class="title" text-anchor="middle"><text x="240" y="496">→</text><text x="464" y="496">→</text><text x="688" y="496">→</text></g>
  </svg>
  </div>
  <footer>
-  <p><b>1. Подготовь провода</b>Разрежь три жилы шлейфа «мама–мама» по 20 см пополам. Для экрана со штырьками оставь четыре гнезда. Два провода припаяй к кнопке. Короткие концы штырьков ESP32-CAM доступны сверху.</p>
-  <p><b>2. Проверь питание</b>Для прошивки подключи MB к компьютеру кабелем USB с передачей данных. Для автономной работы переставь кабель в пауэрбанк. Не подавай питание на штырьки одновременно с USB.</p>
-  <p class="alert">GPIO12 определяет напряжение flash при запуске. Подключай к нему только кнопку на GND без внешней подтяжки. Контакт GND/R оставь свободным для MB. Напрямую подключать LiPo нельзя.</p>
+  <p><b>1–3. Проверь платы и примерь MB</b>Сверь размеры, зазор над пайкой MB и доступ к USB. Проверь шлейф камеры. Без питания примерь CAM к MB, совместив 5V и GND обеих плат. Сними CAM перед пайкой.</p>
+  <p><b>4–6. Подключи экран, кнопку и питание</b>Паяй со стороны объектива. Провода OLED выведи в верхнее окно, кнопки — в боковые выемки. Изолируй выводы, закрепи накладку, верни CAM на MB и подключи USB компьютера или пауэрбанка.</p>
+  <p class="alert">Для GPIO12 нужна обычная кнопка на GND без внешней подтяжки. Не используй GND/R для кнопки. Не подключай LiPo напрямую к платам и не подавай питание на штырьки вместе с USB.</p>
  </footer>
 </article>
 <article id="d">

@@ -36,11 +36,20 @@
       $('#battery').focus({ preventScroll: true });
     };
   }
-  function miniFiles() {
-    if (id !== 'D') return '';
-    const folder = 'hardware/mini/';
+  function modelFiles() {
+    if (id !== 'D' && id !== 'C') return '';
+    const folder = id === 'C' ? 'hardware/compact/' : 'hardware/mini/';
     const file = (path, title) =>
       `<a class="btn" download="${path.split('/').pop()}" target="_blank" href="${folder + path}">${icon('download')}${title}</a>`;
+    if (id === 'C')
+      return `<section class="mini-files panel compact-files" aria-label="Габариты и файлы C">
+      <div><h2>Габариты C <small>≈ 32 × 44 × 34 мм</small></h2>
+      <p><b>Ø ≈ 54,4 мм</b> по диагонали лицевой стороны. Экран и кнопка расположены за базой MB. Объектив смотрит в обратную сторону. Размеры расчётные, без выступающих проводов, USB-кабеля и пауэрбанка.</p>
+      <div class="file-links"><a class="btn" href="${folder}size.html" target="_blank" rel="noopener">${icon('external-link')}Шаблон 1∶1</a><a class="btn" href="${docs(folder + 'README.md')}" target="_blank" rel="noopener">${icon('layers')}Монтаж</a></div></div>
+      <div><h2>Накладка <small>32 × 44 мм</small></h2>
+      <p>Для печати нужна одна деталь. Перед сборкой измерьте базу, модуль экрана и высоту пайки. Модель STEP показывает расположение плат и зазоры.</p>
+      <div class="file-links">${file('carrier.stl', 'Накладка · STL')}${file('assembly.step', 'Сборка · STEP')}</div></div>
+    </section>`;
     return `<section class="mini-files panel" aria-label="Файлы Mini">
       <div><h2>Рамка Mini <small>42 × 48 × 17,3 мм</small></h2>
       <p>Размер указан с направляющими. С платами примерно 42 × 48 × 38 мм. Антенна, тумблер и провода выступают за эти границы. <a href="${docs(folder + 'case/README.md')}" target="_blank">Как печатать и крепить</a></p>
@@ -54,7 +63,7 @@
     content.innerHTML = `<div class="workbench"><section class="viewer" aria-label="3D-модель макета ${id}">
     <canvas tabindex="0" aria-label="Вращайте модель мышью, пальцем или стрелками. Плюс и минус меняют масштаб. Home сбрасывает вид."></canvas>
     <svg class="leaders" aria-hidden="true"></svg>
-    <div class="view-modes floating"><button data-mode="full">${icon('box')}В сборе</button><button data-mode="split">${icon('layers')}По частям</button>${id === 'D' ? `<button data-mode="back">${icon('camera')}Камера</button>` : ''}</div>
+    <div class="view-modes floating"><button data-mode="full">${icon('box')}В сборе</button><button data-mode="split">${icon('layers')}По частям</button>${id === 'D' || id === 'C' ? `<button data-mode="back">${icon('camera')}Камера</button>` : ''}</div>
     <div class="view-corner floating">${tool('expand', 'Развернуть модель', 'maximize')}</div>
     <div class="view-controls floating">${tool('in', 'Приблизить', 'plus')}${tool('out', 'Отдалить', 'minus')}<i></i>${tool('reset', 'Исходный ракурс', 'focus')}${tool('spin', 'Автовращение', 'rotate-3d')}${tool('labels', 'Подписи компонентов', 'tag')}</div>
     <span class="view-help">${icon('hand')}<span>Перетащите для вращения</span><i></i>${icon('mouse')}<span>Колесо для масштаба</span></span>
@@ -62,7 +71,7 @@
   <section class="panel steps"><div class="steps-head"><h2>Пошаговая сборка</h2><span id="counter"></span></div>
     <div id="meter"></div><ol></ol><div class="actions"><button class="btn prev" aria-label="Предыдущий шаг">${icon('arrow-left')}</button><button class="btn primary next"></button></div>
   </section></div>
-  ${miniFiles()}
+  ${modelFiles()}
   <section id="parts" class="panel"></section>
   <p class="fine">3D-модели показывают общий порядок сборки. Для пайки сверяйтесь со <a href="#scheme/${id}">схемой выводов</a> и маркировкой модулей. Прототипы пока не испытаны на физических платах.</p>`;
     const container = $('.viewer'),
@@ -77,7 +86,7 @@
       btn.setAttribute('aria-label', btn.title);
       $('.steps').inert = isBig;
       $('#parts').inert = isBig;
-      if (id === 'D') $('.mini-files').inert = isBig;
+      if ($('.mini-files')) $('.mini-files').inert = isBig;
     }
     $('[data-view="expand"]').onclick = () => enlarge(!container.classList.contains('enlarged'));
     document.addEventListener(
@@ -99,7 +108,7 @@
         .map(
           ([title, info], j) => `<li class="${j === i ? 'current' : j < i ? 'past' : ''}">
       <button data-step="${j}" ${j === i ? 'aria-current="step"' : ''}><span class="num">${j < i ? icon('check') : j + 1}</span><span>${title}</span></button>
-      ${i === j ? `<p>${info}${id === 'D' && i === 4 ? ' <a href="#firmware/D" target="_blank">Скачать прошивку</a>' : ''}${id === 'D' && (i === 2 || i === 5) ? ' <a href="#scheme/D" target="_blank">Схема D</a>' : ''}</p><button class="replay">${icon('rotate-ccw')}Повторить анимацию</button>` : ''}</li>`,
+      ${i === j ? `<p>${info}${id === 'C' && i === 0 ? ' <a href="hardware/compact/size.html" target="_blank">Открыть шаблон</a>' : ''}${id === 'C' && (i === 3 || i === 4) ? ' <a href="#scheme/C" target="_blank">Схема C</a>' : ''}${id === 'D' && i === 4 ? ' <a href="#firmware/D" target="_blank">Скачать прошивку</a>' : ''}${id === 'D' && (i === 2 || i === 5) ? ' <a href="#scheme/D" target="_blank">Схема D</a>' : ''}</p><button class="replay">${icon('rotate-ccw')}Повторить анимацию</button>` : ''}</li>`,
         )
         .join('');
       $('.prev').disabled = i === 0;
@@ -129,12 +138,12 @@
   function scheme() {
     const pinout = 'hardware/wiring.html#' + id.toLowerCase();
     content.innerHTML = `<div class="workbench"><section class="panel circuit"><div class="row"><h2>${kit.board}</h2><a class="link" href="${pinout}" target="_blank">Для печати ${icon('external-link')}</a></div>
-    <div class="drawing-scroll"><iframe title="Схема подключения ${id}" src="hardware/wiring.html?embed=1&v=mini1#${id.toLowerCase()}"></iframe></div><button class="drawing-zoom link" aria-pressed="false">Увеличить схему</button><p>${id === 'B' ? 'Совместите 5V и GND на гребёнках. Провода для сенсора и экрана уже разведены на Round.' : id === 'D' ? 'Нажимайте USB и BAT на схеме, чтобы проверить четыре режима питания. Нажмите на провод, чтобы выделить цепь.' : 'Наведите указатель или нажмите на провод, чтобы выделить цепь. Уточните порядок выводов на вашем дисплее.'}</p></section>
+    <div class="drawing-scroll"><iframe title="Схема подключения ${id}" src="hardware/wiring.html?embed=1&v=compact1#${id.toLowerCase()}"></iframe></div><button class="drawing-zoom link" aria-pressed="false">Увеличить схему</button><p>${id === 'B' ? 'Совместите 5V и GND на гребёнках. Провода для сенсора и экрана уже разведены на Round.' : id === 'D' ? 'Нажимайте USB и BAT на схеме, чтобы проверить четыре режима питания. Нажмите на провод, чтобы выделить цепь.' : 'Наведите указатель или нажмите на провод, чтобы выделить цепь. Уточните порядок выводов на вашем дисплее.'}</p></section>
     <section class="panel pinout"><h2>Распиновка</h2><div class="pin labels"><span>Плата</span><span>Назначение</span></div>
     ${kit.pins.map(([a, b]) => `<div class="pin"><b>${a}</b><span>${b}</span></div>`).join('')}
     <p>${id === 'C' ? 'Оставьте microSD пустой. К GPIO12 подключайте только кнопку на GND. Для автономного питания используйте пауэрбанк через USB на MB.' : id === 'D' ? 'BAT находится на XIAO. Подключайте один защищённый LiPo 1S после проверки от USB. Уточните полярность и ток заряда для своей ревизии.' : id === 'A' ? 'На OLED подайте 3,3 В. Батарея подключается только к BAT через выключатель.' : 'Замкните KE/D6 на Round v1.1. Аккумулятор 1S подключайте к J1 на Round с проверкой полярности.'}</p>
     <a class="btn primary" href="#build/${id}">${icon('box')} Открыть 3D-сборку</a></section></div>
-    <div class="note">${icon('info')}Отключайте USB и аккумулятор перед пайкой. Для первого запуска лучше использовать питание от USB.</div>${miniFiles()}`;
+    <div class="note">${icon('info')}Отключайте USB и аккумулятор перед пайкой. Для первого запуска лучше использовать питание от USB.</div>${modelFiles()}`;
     const zoomButton = $('.drawing-zoom');
     zoomButton.onclick = () => {
       const big = $('.drawing-scroll').classList.toggle('wide');
