@@ -1,0 +1,13 @@
+.venv/
+**/__pycache__/
+*.pyc
+**/state/
+**/node_modules/
+**/.wrangler/
+firmware/StudyCam/build/
+*.zip
+!licenses/sources.zip
+*.log
+*.pem
+*.key
+.env*

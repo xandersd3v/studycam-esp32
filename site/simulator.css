@@ -1,0 +1,575 @@
+.simulator {
+  --sim-blue: #255bf6;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(335px, 1.1fr);
+  gap: 20px;
+  font:
+    400 15px/1.5 Inter,
+    'Segoe UI',
+    sans-serif;
+  color: #151e30;
+  width: 100%;
+  min-width: 0;
+}
+.simulator *,
+.simulator *::before,
+.simulator *::after {
+  box-sizing: border-box;
+}
+.simulator button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  letter-spacing: normal;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.simulator button:focus-visible {
+  outline: 3px solid #4274ff;
+  outline-offset: 4px;
+}
+.simulator button:disabled,
+.simulator button[aria-disabled='true'] {
+  cursor: wait;
+}
+.simulator p {
+  margin: 0;
+}
+.simulator .sim-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.simulator .sim-controls,
+.simulator .sim-stage {
+  border-radius: 20px;
+  border: 1px solid #dfe4ec;
+  min-width: 0;
+}
+.simulator .sim-stage {
+  min-height: 470px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding: 21px 26px 13px;
+  row-gap: 12px;
+  background: radial-gradient(ellipse at 46% 41%, #fff 0%, #edf3fa 64%, #e4ecf7 100%);
+}
+.simulator .sim-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #496d9b21 1px, transparent 1.2px) center/21px 21px;
+  mask-image: radial-gradient(ellipse at center, transparent 13%, black 87%);
+}
+.simulator .sim-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 550;
+  color: #546880;
+}
+.simulator .sim-meta span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #364b65;
+}
+.simulator .sim-meta i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #159767;
+  box-shadow: 0 0 0 4px #1597671a;
+}
+.simulator .sim-device {
+  width: min(450px, 92%);
+  aspect-ratio: 1.49;
+  position: relative;
+  isolation: isolate;
+  border-radius: 9% / 13.4%;
+  margin: 0 auto;
+  background: linear-gradient(145deg, #465161, #232c39 53%, #161e29);
+  box-shadow:
+    inset 0 1px 1px #c0c9d5,
+    inset 1px 2px 3px #b4c5df66,
+    inset -1px -2px 3px #0a111e,
+    0 1px 0 #172335,
+    0 5px 0 #111a28,
+    0 7px 2px #0b1324,
+    0 11px 11px #0c183d45,
+    0 22px 24px -11px #1b335957,
+    0 34px 54px -18px #1c325435;
+}
+.simulator .sim-bezel {
+  position: absolute;
+  inset: 1.7% 1.15%;
+  border-radius: 8% / 12%;
+  border: 1px solid #0e19299c;
+  box-shadow:
+    inset 0 0 1px 1px #8091a549,
+    0 1px #79869933;
+  pointer-events: none;
+}
+.simulator .sim-bolt {
+  position: absolute;
+  width: 2.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(40deg, #a3acb6, #434c5c 50%, #c7ced7);
+  box-shadow:
+    0 0 0 1.5px #101621,
+    0 2px 2px 2px #6a788746;
+}
+.simulator .sim-bolt::before {
+  content: '';
+  position: absolute;
+  inset: 19%;
+  background: #19222c;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.simulator .sim-nw,
+.simulator .sim-ne {
+  top: 6%;
+}
+.simulator .sim-sw,
+.simulator .sim-se {
+  bottom: 6%;
+}
+.simulator .sim-nw,
+.simulator .sim-sw {
+  left: 4.2%;
+}
+.simulator .sim-ne,
+.simulator .sim-se {
+  right: 4.2%;
+}
+.simulator .sim-glass {
+  pointer-events: none;
+  position: absolute;
+  left: 8%;
+  top: 9%;
+  width: 84%;
+  height: 62%;
+  border-radius: 4.5% / 9%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #020917;
+  box-shadow:
+    0 -1px 1px 2px #0a0f17,
+    0 1px 1px 2px #778393,
+    0 0 0 6px #141b276b,
+    inset 0 0 0 2px #334256;
+}
+.simulator .sim-glass canvas {
+  display: block;
+  width: 91%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 4px #5abef850);
+}
+.simulator .sim-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, #fff2, transparent 44%, #fff1 44.2%, transparent 82%),
+    linear-gradient(168deg, #b1e1ff15, transparent 56%);
+  box-shadow: inset 0 2px 3px #ffffff20;
+  border-radius: inherit;
+}
+.simulator .sim-engraved {
+  position: absolute;
+  top: 84.2%;
+  left: 11%;
+  font-size: clamp(8px, 0.86vw, 11px);
+  letter-spacing: 0.16em;
+  font-weight: 650;
+  line-height: 1;
+  color: #a7b5c5;
+  text-shadow: 0 1px 1px #000;
+  transform: translateY(-50%);
+}
+.simulator .sim-indicator {
+  position: absolute;
+  right: 15%;
+  top: 83.2%;
+  width: 1.55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #6cffce;
+  box-shadow:
+    0 0 0 2px #030a12,
+    0 0 9px 2px #34ffa780;
+}
+.simulator .sim-trigger {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  left: 50%;
+  top: 84.2%;
+  width: 17%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 1;
+}
+.simulator .sim-trigger span {
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 40% 20%, #578bff, #225ef0 60%, #1742ac);
+  box-shadow:
+    inset 0 1px 2px #bfd1ff,
+    0 3px 1px #102a78,
+    0 0 0 4px #0e1520,
+    0 1px 1px 5px #465266,
+    0 6px 7px #070e1b;
+  transition:
+    transform 0.12s,
+    filter 0.15s;
+}
+.simulator .sim-trigger span::before {
+  content: '';
+  width: 31%;
+  aspect-ratio: 1;
+  border: 2px solid #d5e3ff;
+  border-radius: 50%;
+}
+.simulator .sim-trigger:hover span {
+  filter: brightness(1.16);
+}
+.simulator.sim-holding .sim-trigger span {
+  transform: translateY(2px) scale(0.94);
+}
+.simulator.sim-ready .sim-trigger span {
+  background: #358a84;
+}
+.simulator.sim-C .sim-device {
+  background: linear-gradient(130deg, #445965, #213945 63%, #142532);
+  border-radius: 5% / 7.45%;
+}
+.simulator.sim-C .sim-bezel {
+  border-radius: 4% / 6%;
+}
+.simulator.sim-B .sim-device {
+  width: min(326px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 60deg,
+    #354154,
+    #b8c4cb,
+    #2f3c51,
+    #1d293b,
+    #a6b4c0,
+    #485469,
+    #bac5d5,
+    #627389,
+    #354154
+  );
+  box-shadow:
+    inset 0 1px 2px 1px #e3e7f0,
+    inset 0 -2px 2px #0d192a,
+    0 3px 0 #253143,
+    0 6px 0 #111827,
+    0 10px 13px #14294766,
+    0 24px 40px -12px #15295366;
+}
+.simulator.sim-B .sim-port {
+  position: absolute;
+  z-index: -1;
+  top: 44%;
+  right: -4%;
+  height: 12%;
+  width: 6%;
+  border-radius: 3px;
+  background: linear-gradient(#545b66, #dbe0e7 14%, #788595 58%, #a3a8af 80%, #465463);
+  box-shadow: 1px 3px 4px #1e293963;
+}
+.simulator.sim-B .sim-bezel {
+  inset: 1%;
+  border-radius: 50%;
+  background: #0d1420;
+  box-shadow:
+    inset 0 0 0 2px #414c5b,
+    inset 0 0 0 5px #141e2a;
+}
+.simulator.sim-B .sim-glass {
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  background: #080821;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #020811;
+}
+.simulator.sim-B .sim-glass canvas {
+  width: 100%;
+  filter: none;
+}
+.simulator.sim-B .sim-trigger {
+  inset: 3%;
+  width: 94%;
+  transform: none;
+  transition: box-shadow 0.15s;
+}
+.simulator.sim-B .sim-trigger span {
+  display: none;
+}
+.simulator.sim-B .sim-trigger:hover {
+  box-shadow: inset 0 0 18px #2abdda60;
+}
+.simulator.sim-B.sim-holding .sim-trigger {
+  box-shadow: inset 0 0 22px 8px #397aff8a;
+}
+.simulator.sim-B.sim-ready .sim-trigger {
+  box-shadow: inset 0 0 22px 8px #4afbbe8a;
+}
+.simulator .sim-gesture {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: #485b73;
+  font-size: 13px;
+  text-align: center;
+  font-weight: 500;
+}
+.simulator .sim-meter {
+  width: 96px;
+  height: 3px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #9baccb55;
+  visibility: hidden;
+}
+.simulator .sim-meter i {
+  height: 100%;
+  display: block;
+  background: var(--sim-blue);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.simulator.sim-holding .sim-meter {
+  visibility: visible;
+}
+.simulator.sim-holding .sim-meter i {
+  transform: scaleX(1);
+  transition: transform 800ms linear;
+}
+.simulator.sim-ready .sim-meter i {
+  background: #159767;
+}
+.simulator .sim-controls {
+  padding: 26px 28px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+}
+.simulator .sim-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.simulator .sim-heading strong {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  font-weight: 650;
+}
+.simulator .sim-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #586980;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.simulator .sim-reset svg {
+  width: 16px;
+  height: 16px;
+}
+.simulator .sim-reset:hover {
+  color: var(--sim-blue);
+}
+.simulator .sim-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f0f3f8;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 3px;
+}
+.simulator .sim-modes button {
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.25;
+  min-height: 38px;
+  padding: 6px 2px;
+  color: #55647c;
+}
+.simulator .sim-modes button[aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 5px #1b375a20;
+  color: var(--sim-blue);
+}
+.simulator .sim-modes button:hover {
+  color: var(--sim-blue);
+}
+.simulator .sim-guide {
+  min-height: 90px;
+}
+.simulator .sim-state {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 640;
+  letter-spacing: -0.25px;
+}
+.simulator .sim-description {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #536078;
+  margin-top: 6px;
+}
+.simulator .sim-actions {
+  display: grid;
+  gap: 10px;
+}
+.simulator .sim-actions button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background 0.16s;
+}
+.simulator .sim-actions button svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+}
+.simulator .sim-actions small {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 450;
+  text-align: right;
+  opacity: 0.93;
+}
+.simulator .sim-short {
+  color: #fff;
+  background: var(--sim-blue);
+}
+.simulator .sim-short:hover:not(:disabled) {
+  background: #164be1;
+}
+.simulator .sim-long {
+  background: #edf2ff;
+  color: #1748c9;
+}
+.simulator .sim-long:hover:not(:disabled) {
+  background: #e1eaff;
+}
+.simulator .sim-actions button:disabled {
+  opacity: 0.67;
+}
+.simulator .sim-notice {
+  color: #66758a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+@media (max-width: 1050px) {
+  .simulator .sim-stage {
+    padding-inline: 16px;
+  }
+  .simulator .sim-controls {
+    padding: 22px 20px;
+    gap: 16px;
+  }
+  .simulator .sim-actions button {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 799px) {
+  .simulator {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .simulator .sim-stage {
+    min-height: 0;
+    padding: 18px 14px 9px;
+    row-gap: 26px;
+  }
+  .simulator .sim-controls {
+    padding: 20px;
+    gap: 16px;
+  }
+  .simulator .sim-guide {
+    min-height: 0;
+  }
+  .simulator .sim-meta,
+  .simulator .sim-gesture {
+    font-size: 12px;
+  }
+  .simulator .sim-device {
+    width: min(450px, 97%);
+  }
+  .simulator .sim-engraved {
+    letter-spacing: 0.06em;
+    font-size: clamp(6px, 1.9vw, 10px);
+  }
+}
+@media (max-width: 400px) {
+  .simulator .sim-controls {
+    padding: 16px;
+  }
+  .simulator .sim-actions button {
+    font-size: 13px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .simulator .sim-actions small {
+    font-size: 12px;
+  }
+  .simulator .sim-meta {
+    font-size: 11px;
+  }
+  .simulator .sim-modes button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .simulator * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,23 @@
+{
+	servers {
+		timeouts {
+			read_header 8s
+			read_body 25s
+			write 120s
+			idle 30s
+		}
+	}
+}
+
+{$SITE} {
+	request_body {
+		max_size 524288
+	}
+	header Cache-Control no-store
+	reverse_proxy api:8080 {
+		transport http {
+			dial_timeout 4s
+			response_header_timeout 95s
+		}
+	}
+}

@@ -1,0 +1,40 @@
+name: studycam-ru
+services:
+  api:
+    build: .
+    user: "${PUID:-1000}:${PGID:-1000}"
+    restart: unless-stopped
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID:-}
+      DEVICE_DAILY: ${DEVICE_DAILY:-30}
+      TOTAL_DAILY: ${TOTAL_DAILY:-150}
+    volumes:
+      - ./state:/app/state:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3).read()"]
+      interval: 20s
+      timeout: 5s
+      start_period: 4s
+      retries: 3
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      SITE: ${SITE:?Set SITE in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

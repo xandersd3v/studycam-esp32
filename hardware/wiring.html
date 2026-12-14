@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>StudyCam · Схемы подключения XIAO ESP32-S3 Sense и ESP32-CAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f40;background:#edf1f2;font:16px/1.45 'Segoe UI',Arial,sans-serif}
+main,nav{width:min(100% - 32px,1010px);margin:auto}
+nav{display:flex;gap:20px;align-items:center;padding:21px 0;flex-wrap:wrap}
+nav strong{margin-right:auto;letter-spacing:1.5px}
+nav a,button{color:#00695d;text-underline-offset:4px;font:600 15px 'Segoe UI',Arial,sans-serif}
+button{background:none;border:1px solid #a3bcb9;border-radius:6px;padding:7px 14px;cursor:pointer}
+article{margin:0 auto 25px;background:white;border:1px solid #ccd9dd;border-radius:14px;overflow:hidden}
+header,footer{padding:23px 30px}
+header{border-bottom:1px solid #d8e3e6}
+.label{font:bold 13px/1.4 Consolas,monospace;letter-spacing:1px;color:#00695d}
+h1{font-size:clamp(24px,3.8vw,32px);line-height:1.14;letter-spacing:-.8px;margin:6px 0 10px}
+p{margin:0;color:#435b67}
+.drawing{overflow-x:auto;background-image:radial-gradient(#dae5e7 .75px,transparent .85px);background-size:16px 16px}
+svg{display:block;width:100%;min-width:725px;fill:#173547;font:16px 'Segoe UI',Arial,sans-serif}
+svg .part{fill:#fff;stroke:#3c5966;stroke-width:1.6}
+svg .port{font:bold 18px Consolas,monospace}
+svg .title{font-size:19px;font-weight:700}
+svg .dim{font-size:15px;fill:#455f6e}
+svg .head{font:bold 14px Consolas,monospace;letter-spacing:1px;fill:#00695d}
+svg .board{fill:#133b49}
+svg .silk{fill:#fff}
+svg .aqua{fill:#9fe5d7}
+svg .net{fill:currentColor;color:#294659}
+svg .pos{color:#be3428}
+svg .neg{color:#223749}
+svg .data{color:#007760}
+svg .clk{color:#185cb5}
+svg .input{color:#8243a4}
+svg .net path{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+svg .net circle{stroke:currentColor;stroke-width:3;fill:#fff}
+svg .net:hover path,svg .net:focus path{stroke-width:6}
+svg .net:focus{outline:none}
+svg .net:hover text,svg .net:focus text{font-weight:bold}
+svg .axis{stroke:#aec3cc;stroke-width:1.3;fill:none}
+svg .optional{stroke:#acbfc6;stroke-width:1.5;stroke-dasharray:6 5;fill:#f7fafb}
+footer{border-top:1px solid #d8e3e6;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+footer b{display:block;margin-bottom:4px;color:#133b49}
+footer p{font-size:15px}
+.alert{grid-column:1/-1;background:#fff4de;border-left:4px solid #d28619;padding:9px 13px;color:#67431c}
+.mobile{display:none}
+@media(max-width:750px){nav{gap:12px;padding:14px 0}nav strong{width:100%}nav a,button{font-size:14px}header,footer{padding:18px}footer{grid-template-columns:1fr}.mobile{display:block;color:#00695d;margin-top:7px;font-size:14px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,.mobile{display:none}body{background:white}main{width:100%}article{border:none;border-radius:0;margin:0;break-inside:avoid}article+article{break-before:page}header,footer{padding:14px 0}footer{grid-template-columns:1fr 1fr;gap:12px 18px}svg{min-width:0;width:100%}.drawing{overflow:visible;background:none}}
+html.embed body{background:white}html.embed nav,html.embed header,html.embed footer,html.embed article:not(:target){display:none}
+html.embed main{width:100%}html.embed article{border:0;margin:0}html.embed svg{min-width:0}
+html.embed .drawing{overflow:visible}
+</style>
+<script>if(location.search==='?embed=1')document.documentElement.className='embed';</script>
+<nav aria-label="Варианты сборки">
+  <strong>STUDYCAM</strong>
+  <a href="#a">A · OLED</a><a href="#b">B · Round</a><a href="#c">C · ESP32-CAM</a>
+  <button type="button" onclick="window.print()">Печать схем</button>
+</nav>
+<main>
+<article id="a">
+ <header>
+  <div class="label">A &nbsp; / &nbsp; XIAO ESP32-S3 SENSE &nbsp; · &nbsp; 6 ПРОВОДОВ</div>
+  <h1>OLED и кнопка</h1>
+  <p>Отключи USB и батарею. Подключи антенну и установи камеру Sense. Порядок выводов на схеме условный. Сверяй подписи на платах, особенно VCC и GND.</p>
+  <div class="mobile">Проведи по схеме влево, чтобы увидеть её целиком.</div>
+ </header>
+ <div class="drawing" tabindex="0" aria-label="Схема A с горизонтальной прокруткой">
+ <svg viewBox="0 0 940 550" role="img" aria-labelledby="titleA descA">
+  <title id="titleA">Подключение дисплея SSD1306 и кнопки к XIAO</title>
+  <desc id="descA">3V3 к VIN, D4 к SDA, D5 к SCL, GND к GND дисплея. Кнопка между D1 и GND. Аккумулятор по желанию к BAT через выключатель в плюсовом проводе.</desc>
+  <rect class="board" x="28" y="26" width="258" height="330" rx="10"/>
+  <text x="47" y="58" class="title silk">XIAO ESP32-S3</text>
+  <text x="47" y="81" class="aqua">Sense · камера и Wi-Fi</text>
+  <path d="M47 96H267" stroke="#648994"/>
+  <g class="dim aqua"><text x="47" y="126">Питание</text><text x="47" y="176">GPIO5</text><text x="47" y="226">GPIO6</text><text x="47" y="276">Общий</text><text x="47" y="331">GPIO2</text></g>
+  <g class="port silk" text-anchor="end"><text x="265" y="126">3V3</text><text x="265" y="176">D4</text><text x="265" y="226">D5</text><text x="265" y="276">GND</text><text x="265" y="331">D1</text></g>
+  <rect class="part" x="654" y="26" width="258" height="270" rx="10"/>
+  <text x="674" y="58" class="title">OLED SSD1306</text>
+  <text x="674" y="81" class="dim">128 × 64 · I²C · 0x3C / 0x3D</text>
+  <path class="axis" d="M674 96H892"/>
+  <g class="port"><text x="674" y="126">VIN / VCC</text><text x="674" y="176">SDA</text><text x="674" y="226">SCL</text><text x="674" y="276">GND</text></g>
+  <g class="net pos" tabindex="0"><path d="M286 120H654"/><circle cx="286" cy="120" r="5"/><circle cx="654" cy="120" r="5"/><text x="470" y="110" text-anchor="middle">3,3 В</text></g>
+  <g class="net data" tabindex="0"><path d="M286 170H654"/><circle cx="286" cy="170" r="5"/><circle cx="654" cy="170" r="5"/><text x="470" y="160" text-anchor="middle">Данные I²C</text></g>
+  <g class="net clk" tabindex="0"><path d="M286 220H654"/><circle cx="286" cy="220" r="5"/><circle cx="654" cy="220" r="5"/><text x="470" y="210" text-anchor="middle">Тактовый сигнал I²C</text></g>
+  <g class="net neg" tabindex="0"><path d="M286 270H654M586 270V325H492"/><circle cx="286" cy="270" r="5"/><circle cx="654" cy="270" r="5"/><circle cx="492" cy="325" r="5"/><rect x="581" y="265" width="10" height="10" rx="5"/><text x="470" y="260" text-anchor="middle">Общая земля</text></g>
+  <g class="net input" tabindex="0"><path d="M286 325H448M448 325L484 303"/><circle cx="286" cy="325" r="5"/><circle cx="448" cy="325" r="5"/><text x="365" y="315" text-anchor="middle">Вход</text></g>
+  <text x="470" y="354" text-anchor="middle" font-weight="bold">Кнопка без фиксации</text>
+  <text x="654" y="330" class="dim">При нажатии D1 замыкается</text><text x="654" y="350" class="dim">на GND. Подтяжка встроена.</text>
+  <rect class="optional" x="28" y="380" width="884" height="148" rx="10"/>
+  <text x="47" y="407" class="head">ОПЦИЯ &nbsp; / &nbsp; АККУМУЛЯТОР НА XIAO</text>
+  <rect class="part" x="47" y="422" width="239" height="86" rx="6"/>
+  <text x="61" y="461" class="dim">Обратная</text><text x="61" y="481" class="dim">сторона XIAO</text>
+  <text x="265" y="453" text-anchor="end" class="port">BAT+</text><text x="265" y="491" text-anchor="end" class="port">BAT−</text>
+  <rect class="part" x="654" y="422" width="239" height="86" rx="6"/>
+  <text x="675" y="453" class="port">+</text><text x="675" y="491" class="port">−</text>
+  <text x="705" y="460" font-weight="bold">LiPo 1S · 3,7 В</text><text x="705" y="483" class="dim">С защитой · JST-PH</text>
+  <g class="net pos" tabindex="0"><path d="M286 447H432L464 430M475 447H654"/><circle cx="286" cy="447" r="5"/><circle cx="432" cy="447" r="5"/><circle cx="475" cy="447" r="5"/><circle cx="654" cy="447" r="5"/><text x="455" y="422" text-anchor="middle">Выключатель</text></g>
+  <g class="net neg" tabindex="0"><path d="M286 485H654"/><circle cx="286" cy="485" r="5"/><circle cx="654" cy="485" r="5"/><text x="470" y="475" text-anchor="middle">Минус</text></g>
+ </svg>
+ </div>
+ <footer>
+  <p><b>1. Проверь кнопку и дисплей</b>У кнопки с четырьмя ножками выбери мультиметром пару, которая замыкается только при нажатии. Запусти устройство от USB без батареи и проверь экран.</p>
+  <p><b>2. Выбери источник питания</b>Пауэрбанк подключается к USB-C. Если нужна встроенная батарея, припаяй к BAT провода отключённого удлинителя с выключателем. Для зарядки переведи его в ON.</p>
+  <p class="alert">Перед подключением LiPo проверь полярность мультиметром. Не паяй сам аккумулятор. Не соединяй его напрямую с 3V3, 5V или GPIO.</p>
+ </footer>
+</article>
+<article id="b">
+ <header>
+  <div class="label">B &nbsp; / &nbsp; XIAO ESP32-S3 SENSE &nbsp; · &nbsp; ГОТОВЫЕ РАЗЪЁМЫ</div>
+  <h1>Round Display v1.1 и сенсор</h1>
+  <p>Отключи USB и батарею. Подключи антенну, установи камеру, затем вставь XIAO с припаянными штырьками в Round. Совмести оба ряда без смещения. Провода к GPIO не нужны.</p>
+  <div class="mobile">Проведи по схеме влево, чтобы увидеть её целиком.</div>
+ </header>
+ <div class="drawing" tabindex="0" aria-label="Схема B с горизонтальной прокруткой">
+ <svg viewBox="0 0 940 550" role="img" aria-labelledby="titleB descB">
+  <title id="titleB">Стыковка XIAO с Round Display v1.1</title>
+  <desc id="descB">Камера и экран смотрят в разные стороны. Все соединения между платами проходят через две гребёнки по семь контактов. Внутренняя батарея подключается только к J1 на Round.</desc>
+  <text x="28" y="34" class="head">ВИД СБОКУ &nbsp; / &nbsp; ПОРЯДОК ПЛАТ</text>
+  <text x="416" y="34" class="head">СИГНАЛЫ В РАЗЪЁМАХ &nbsp; / &nbsp; УЖЕ СОЕДИНЕНЫ</text>
+  <path class="axis" d="M389 24V362"/>
+  <text x="198" y="66" class="dim" text-anchor="middle">К листу ↑</text>
+  <path class="board" d="M166 91V77H230V91Z"/>
+  <rect x="86" y="91" width="224" height="42" class="part" rx="6"/>
+  <text x="198" y="118" text-anchor="middle" font-weight="bold">Камера Sense</text>
+  <path d="M176 134V174M220 134V174" stroke="#47737c" stroke-width="6"/>
+  <text x="240" y="159" class="dim">Разъём B2B</text>
+  <rect x="86" y="174" width="224" height="43" class="board" rx="5"/>
+  <text x="198" y="201" class="title silk" text-anchor="middle">XIAO ESP32-S3</text>
+  <path d="M310 184H328V207H310" class="part"/>
+  <text x="333" y="201" class="dim">USB-C</text>
+  <path d="M111 217V263M285 217V263" stroke="#a26623" stroke-width="7"/>
+  <text x="198" y="245" text-anchor="middle" class="dim">2 × 7 контактов</text>
+  <rect x="41" y="263" width="314" height="47" class="part" rx="6"/>
+  <text x="198" y="293" text-anchor="middle" class="title">Round Display v1.1</text>
+  <rect x="54" y="311" width="288" height="11" fill="#007760" rx="4"/>
+  <text x="198" y="351" text-anchor="middle" class="dim">Сенсорный экран ↓ к тебе</text>
+  <rect class="board" x="416" y="54" width="142" height="306" rx="8"/>
+  <rect class="part" x="722" y="54" width="190" height="306" rx="8"/>
+  <text class="silk title" x="433" y="82">XIAO</text><text x="737" y="82" class="title">Round</text>
+  <path d="M432 94H542" stroke="#648994"/><path d="M737 94H897" class="axis"/>
+  <g class="port silk" text-anchor="end"><text x="542" y="121">D1</text><text x="542" y="152">D3</text><text x="542" y="183">D8</text><text x="542" y="214">D10</text><text x="542" y="245">D6</text><text x="542" y="276">D4</text><text x="542" y="307">D5</text><text x="542" y="338">D7</text></g>
+  <g class="dim aqua"><text x="432" y="121">GPIO2</text><text x="432" y="152">GPIO4</text><text x="432" y="183">GPIO7</text><text x="432" y="214">GPIO9</text><text x="432" y="245">GPIO43</text><text x="432" y="276">GPIO5</text><text x="432" y="307">GPIO6</text><text x="432" y="338">GPIO44</text></g>
+  <g class="net clk" tabindex="0"><path d="M558 115H722M558 146H722M558 177H722M558 208H722"/><text x="738" y="121">CS · выбор LCD</text><text x="738" y="152">DC · команда</text><text x="738" y="183">SCK · такт SPI</text><text x="738" y="214">MOSI · данные</text></g>
+  <g class="net pos" tabindex="0"><path d="M558 239H722"/><text x="738" y="245">Подсветка · HIGH</text></g>
+  <g class="net data" tabindex="0"><path d="M558 270H722M558 301H722"/><text x="738" y="276">SDA · сенсор</text><text x="738" y="307">SCL · сенсор</text></g>
+  <g class="net input" tabindex="0"><path d="M558 332H722"/><text x="738" y="338">INT · касание</text></g>
+  <rect class="optional" x="28" y="380" width="884" height="148" rx="10"/>
+  <text x="47" y="408" class="head">ОПЦИЯ &nbsp; / &nbsp; АККУМУЛЯТОР ТОЛЬКО НА ROUND</text>
+  <rect class="part" x="47" y="422" width="239" height="86" rx="6"/>
+  <text x="61" y="461" font-weight="bold">Round</text><text x="61" y="482" class="dim">J1 · 1,25 мм</text>
+  <text x="266" y="453" text-anchor="end" class="port">1 · VBAT</text><text x="266" y="491" text-anchor="end" class="port">2 · GND</text>
+  <rect class="part" x="654" y="422" width="239" height="86" rx="6"/>
+  <text x="675" y="453" class="port">+</text><text x="675" y="491" class="port">−</text>
+  <text x="705" y="460" font-weight="bold">LiPo 1S · 3,7 В</text><text x="705" y="483" class="dim">С защитой</text>
+  <g class="net pos" tabindex="0"><path d="M286 447H654"/><circle cx="286" cy="447" r="5"/><circle cx="654" cy="447" r="5"/><text x="470" y="438" text-anchor="middle">Плюс</text></g>
+  <g class="net neg" tabindex="0"><path d="M286 485H654"/><circle cx="286" cy="485" r="5"/><circle cx="654" cy="485" r="5"/><text x="470" y="476" text-anchor="middle">Минус</text></g>
+ </svg>
+ </div>
+ <footer>
+  <p><b>1. Включи подсветку</b>Поставь секцию D6 переключателя KE/SW2 и основной выключатель Round в ON. Проверь работу от USB без батареи. Кнопку к D1 не подключай. Этот вывод занят дисплеем.</p>
+  <p><b>2. Проверь разъём батареи</b>Для пауэрбанка используй USB-C. Для LiPo отключи USB, переведи питание в OFF, проверь полярность и подключи вилку к J1. Площадки BAT на XIAO оставь свободными.</p>
+  <p class="alert">На схеме показаны номера контактов J1. Перед подключением сверь ориентацию вилки и полярность мультиметром. Аккумулятор должен допускать ток заряда не менее 500 мА.</p>
+ </footer>
+</article>
+<article id="c">
+ <header>
+  <div class="label">C &nbsp; / &nbsp; ESP32-CAM AI THINKER &nbsp; · &nbsp; 6 ПРОВОДОВ</div>
+  <h1>ESP32-CAM, OLED и USB-плата</h1>
+  <p>Отключи USB и сними ESP32-CAM с подставки MB. Оставь слот microSD пустым. Порядок выводов на схеме условный. Сверяй подписи на платах и используй GND рядом с 5V.</p>
+  <div class="mobile">Проведи по схеме влево, чтобы увидеть её целиком.</div>
+ </header>
+ <div class="drawing" tabindex="0" aria-label="Схема C с горизонтальной прокруткой">
+ <svg viewBox="0 0 940 550" role="img" aria-labelledby="titleC descC">
+  <title id="titleC">Подключение дисплея SSD1306 и кнопки к ESP32-CAM</title>
+  <desc id="descC">3V3 к VCC, IO13 к SDA, IO14 к SCL, GND к GND дисплея. Кнопка между IO12 и GND. Питание от USB через MB.</desc>
+  <rect class="board" x="28" y="26" width="258" height="330" rx="10"/>
+  <text x="47" y="58" class="title silk">ESP32-CAM</text>
+  <text x="47" y="81" class="aqua">AI Thinker · OV2640</text>
+  <path d="M47 96H267" stroke="#648994"/>
+  <g class="dim aqua"><text x="47" y="126">Питание</text><text x="47" y="176">GPIO13</text><text x="47" y="226">GPIO14</text><text x="47" y="276">Общий</text><text x="47" y="331">GPIO12</text></g>
+  <g class="port silk" text-anchor="end"><text x="265" y="126">3V3</text><text x="265" y="176">IO13</text><text x="265" y="226">IO14</text><text x="265" y="276">GND</text><text x="265" y="331">IO12</text></g>
+  <rect class="part" x="654" y="26" width="258" height="270" rx="10"/>
+  <text x="674" y="58" class="title">OLED SSD1306</text>
+  <text x="674" y="81" class="dim">128 × 64 · I²C · 0x3C / 0x3D</text>
+  <path class="axis" d="M674 96H892"/>
+  <g class="port"><text x="674" y="126">VIN / VCC</text><text x="674" y="176">SDA</text><text x="674" y="226">SCL</text><text x="674" y="276">GND</text></g>
+  <g class="net pos" tabindex="0"><path d="M286 120H654"/><circle cx="286" cy="120" r="5"/><circle cx="654" cy="120" r="5"/><text x="470" y="110" text-anchor="middle">3,3 В</text></g>
+  <g class="net data" tabindex="0"><path d="M286 170H654"/><circle cx="286" cy="170" r="5"/><circle cx="654" cy="170" r="5"/><text x="470" y="160" text-anchor="middle">Данные I²C</text></g>
+  <g class="net clk" tabindex="0"><path d="M286 220H654"/><circle cx="286" cy="220" r="5"/><circle cx="654" cy="220" r="5"/><text x="470" y="210" text-anchor="middle">Тактовый сигнал I²C</text></g>
+  <g class="net neg" tabindex="0"><path d="M286 270H654M586 270V325H492"/><circle cx="286" cy="270" r="5"/><circle cx="654" cy="270" r="5"/><circle cx="492" cy="325" r="5"/><rect x="581" y="265" width="10" height="10" rx="5"/><text x="470" y="260" text-anchor="middle">Общая земля</text></g>
+  <g class="net input" tabindex="0"><path d="M286 325H448M448 325L484 303"/><circle cx="286" cy="325" r="5"/><circle cx="448" cy="325" r="5"/><text x="365" y="315" text-anchor="middle">Вход</text></g>
+  <text x="470" y="354" text-anchor="middle" font-weight="bold">Кнопка без фиксации</text>
+  <text x="654" y="330" class="dim">При нажатии IO12 замыкается</text><text x="654" y="350" class="dim">на GND. Подтяжка встроена.</text>
+  <rect class="optional" x="28" y="380" width="884" height="148" rx="10"/>
+  <text x="47" y="405" class="head">ВИД СБОКУ &nbsp; / &nbsp; ПАЙКА СО СТОРОНЫ КАМЕРЫ</text>
+  <rect class="board" x="59" y="433" width="272" height="33" rx="5"/>
+  <text x="195" y="455" text-anchor="middle" class="silk" font-weight="bold">ESP32-CAM</text>
+  <path d="M86 466V486M304 466V486" stroke="#a26623" stroke-width="6"/>
+  <path d="M86 484V475M304 484V475" stroke="#123b49" stroke-width="14"/>
+  <rect x="59" y="484" width="272" height="32" class="part" rx="5"/>
+  <text x="195" y="506" text-anchor="middle" font-weight="bold">ESP32-CAM-MB</text>
+  <g class="net data" tabindex="0"><path d="M86 433V419H42M304 433V419H349"/><circle cx="86" cy="433" r="5"/><circle cx="304" cy="433" r="5"/><text x="368" y="427">К OLED и кнопке</text></g>
+  <text x="368" y="458" class="dim">Нижние штырьки вставь в гнёзда MB. Сверь 5V и GND.</text>
+  <g class="net clk" tabindex="0"><path d="M331 500H628M344 493L332 500L344 507"/><text x="480" y="492" text-anchor="middle">USB · 5 В</text></g>
+  <rect x="628" y="477" width="264" height="39" class="part" rx="6"/>
+  <text x="760" y="502" font-weight="bold" text-anchor="middle">Компьютер или пауэрбанк</text>
+ </svg>
+ </div>
+ <footer>
+  <p><b>1. Подготовь провода</b>Разрежь три жилы шлейфа «мама–мама» по 20 см пополам. Для экрана со штырьками оставь четыре гнезда. Два провода припаяй к кнопке. Короткие концы штырьков ESP32-CAM доступны сверху.</p>
+  <p><b>2. Проверь питание</b>Для прошивки подключи MB к компьютеру кабелем USB с передачей данных. Для автономной работы переставь кабель в пауэрбанк. Не подавай питание на штырьки одновременно с USB.</p>
+  <p class="alert">GPIO12 определяет напряжение flash при запуске. Подключай к нему только кнопку на GND без внешней подтяжки. Контакт GND/R оставь свободным для MB. Напрямую подключать LiPo нельзя.</p>
+ </footer>
+</article>
+</main>
+</html>
