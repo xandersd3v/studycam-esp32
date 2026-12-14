@@ -27,6 +27,7 @@ const fs = require('node:fs');
       ['A', 'oled', '3702'],
       ['B', 'round', '9469'],
       ['C', 'cam', '1860'],
+      ['D', 'oled', '3534'],
     ]) {
       await go('build/' + id);
       const view = page.locator('.viewer canvas');
@@ -38,7 +39,25 @@ const fs = require('node:fs');
       await page.click('[data-view=expand]');
       assert(await page.locator('.enlarged').count());
       await page.keyboard.press('Escape');
-      if (!(await page.isChecked('#battery'))) await page.click('.toggle');
+      if (id === 'D') {
+        assert.equal(await page.locator('#battery').count(), 0);
+        assert.equal(await page.locator('.part').count(), 7);
+        await page.click('[data-mode=back]');
+        assert.equal(await page.getAttribute('[data-mode=back]', 'aria-pressed'), 'true');
+        await page.click('[data-mode=full]');
+        const files = page.locator('.mini-files a[download]');
+        assert.equal(await files.count(), 5);
+        for (const link of await files.all()) {
+          const path = await link.getAttribute('href');
+          assert(fs.existsSync(path), path);
+          assert.equal(await link.getAttribute('download'), path.split('/').pop());
+          // Local Chromium opens some CAD formats as plain text. The archive already contains the files.
+          if (address.startsWith('file:') && /\.(step|kicad_pcb)$/.test(path)) continue;
+          const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+          assert.equal(download.suggestedFilename(), path.split('/').pop());
+          assert(fs.readFileSync(await download.path()).equals(fs.readFileSync(path)), path);
+        }
+      } else if (!(await page.isChecked('#battery'))) await page.click('.toggle');
       assert.equal((await page.textContent('.sum')).replace(/\D/g, ''), total);
       for (let j = 0; j < 6; j++) {
         await page.click('[data-step="' + j + '"]');
@@ -47,6 +66,7 @@ const fs = require('node:fs');
         assert(await view.evaluate((c) => c.width > 0 && c.height > 0));
       }
       await page.click('.next');
+      await page.locator('.sim-' + id).waitFor();
       await page.click('.sim-ai');
       await page.click('.sim-long');
       await page.click('.sim-short');
@@ -68,6 +88,19 @@ const fs = require('node:fs');
         .frameLocator('iframe')
         .locator('article#' + id.toLowerCase() + ' svg')
         .waitFor();
+      if (id === 'D') {
+        const frame = page.frameLocator('iframe');
+        assert.equal(await frame.locator('article:visible').count(), 1);
+        for (const [button, expected] of [
+          ['bat', 'Питание от LiPo'],
+          ['usb', 'может заряжать'],
+          ['bat', 'зарядки нет'],
+          ['usb', 'Плата выключена'],
+        ]) {
+          await frame.locator('#' + button + 'Toggle').click();
+          assert((await frame.locator('#powerState').textContent()).includes(expected));
+        }
+      }
       await page.click('.drawing-zoom');
       assert(await page.locator('.drawing-scroll.wide').count());
       await go('cloud/' + id);
@@ -80,8 +113,10 @@ const fs = require('node:fs');
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 915 });
       for (const tab of ['build', 'firmware', 'scheme', 'cloud']) {
-        await go(tab + '/C');
-        await check();
+        for (const id of ['C', 'D']) {
+          await go(tab + '/' + id);
+          await check();
+        }
       }
     }
     assert.deepEqual(errors, []);

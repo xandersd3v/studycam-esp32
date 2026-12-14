@@ -4,9 +4,11 @@
 
 | Вариант | Плата и экран | Образ | Аргумент для flash |
 |---|---|---|---|
-| A | XIAO ESP32-S3 Sense, OLED SSD1306 | [studycam-oled.bin](../bin/studycam-oled.bin) | --board oled |
+| A и D Mini | XIAO ESP32-S3 Sense, OLED SSD1306 | [studycam-oled.bin](../bin/studycam-oled.bin) | --board oled |
 | B | XIAO ESP32-S3 Sense, Round Display | [studycam-round.bin](../bin/studycam-round.bin) | --board round |
 | C | AI Thinker ESP32-CAM, OLED SSD1306 | [studycam-cam.bin](../bin/studycam-cam.bin) | --board cam |
+
+**D Mini** использует образ A. Схема контактов XIAO и управление кнопкой совпадают. Прошивай по USB с отключённой батареей, укажи `oled` и проверь `STUDYCAM/1 oled demo display-ok psram-ok`. Проверь [схему D](../hardware/wiring.html#d) и [питание](../hardware/README.md#проверка-полярности-и-зарядки) перед подключением LiPo.
 
 ## Первый запуск C на ESP32-CAM
 
@@ -37,7 +39,7 @@
 
 Ожидается **STUDYCAM/1 cam demo display-ok psram-ok**. При display-error проверь питание OLED и порядок SDA/SCL. При psram-error проверь комплектацию и питание платы. Сделай пробный снимок кнопкой GPIO12. Второе короткое нажатие после предпросмотра откроет демонстрационный текст. Для отмены удерживай кнопку около секунды. После нескольких успешных снимков настрой сеть. Если устройство перезапускается при включении Wi-Fi, проверь кабель и источник 5 В. Используй только один источник питания одновременно.
 
-## Облако на своём домене для A, B и C
+## Облако на своём домене для A, B, C и D
 
 Сначала настрой [российский сервер и реестр устройств](../ru-cloud/README.md). Нужен доступный с платы домен с доверенной цепочкой сертификатов HTTPS на порту 443. Замени example.ru на своё имя без протокола, пути и порта, а ID на точное имя из списка. Для кириллических доменов используй представление Punycode.
 
@@ -66,7 +68,7 @@ arduino-cli lib install --no-deps 'Adafruit BusIO@1.17.4' 'Adafruit GFX Library@
 
 Для разработки в Arduino IDE открой [StudyCam.ino](StudyCam/StudyCam.ino). В [board.h](StudyCam/board.h) оба флага по умолчанию равны 0. Параметры Arduino IDE и значения флагов приведены ниже.
 
-| Параметр | A и B | C |
+| Параметр | A, B и D | C |
 |---|---|---|
 | Плата | XIAO_ESP32S3 | AI Thinker ESP32-CAM |
 | STUDY_ROUND | 0 для A, 1 для B | 0 |

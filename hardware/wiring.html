@@ -41,6 +41,12 @@ svg .net:focus{outline:none}
 svg .net:hover text,svg .net:focus text{font-weight:bold}
 svg .axis{stroke:#aec3cc;stroke-width:1.3;fill:none}
 svg .optional{stroke:#acbfc6;stroke-width:1.5;stroke-dasharray:6 5;fill:#f7fafb}
+#d [role=button]{cursor:pointer;outline:none;user-select:none}
+#d [role=button] rect{fill:#edf5f7;stroke:#687f8b;stroke-width:1.5}
+#d [role=button][aria-pressed=true] rect{fill:#d0f4e8;stroke:#00695d}
+#d [role=button]:hover rect,#d [role=button]:focus-visible rect{stroke:#185cb5;stroke-width:3}
+#d [role=button] text{font-weight:650}
+#d #powerState{fill:#133b49;font-size:17px;font-weight:650}
 footer{border-top:1px solid #d8e3e6;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
 footer b{display:block;margin-bottom:4px;color:#133b49}
 footer p{font-size:15px}
@@ -53,10 +59,10 @@ html.embed body{background:white}html.embed nav,html.embed header,html.embed foo
 html.embed main{width:100%}html.embed article{border:0;margin:0}html.embed svg{min-width:0}
 html.embed .drawing{overflow:visible}
 </style>
-<script>if(location.search==='?embed=1')document.documentElement.className='embed';</script>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.className='embed';</script>
 <nav aria-label="Варианты сборки">
   <strong>STUDYCAM</strong>
-  <a href="#a">A · OLED</a><a href="#b">B · Round</a><a href="#c">C · ESP32-CAM</a>
+  <a href="#a">A · OLED</a><a href="#b">B · Round</a><a href="#c">C · ESP32-CAM</a><a href="#d">D · Mini</a>
   <button type="button" onclick="window.print()">Печать схем</button>
 </nav>
 <main>
@@ -215,5 +221,100 @@ html.embed .drawing{overflow:visible}
   <p class="alert">GPIO12 определяет напряжение flash при запуске. Подключай к нему только кнопку на GND без внешней подтяжки. Контакт GND/R оставь свободным для MB. Напрямую подключать LiPo нельзя.</p>
  </footer>
 </article>
+<article id="d">
+ <header>
+  <div class="label">D &nbsp; / &nbsp; XIAO ESP32-S3 SENSE &nbsp; · &nbsp; ПРОШИВКА OLED</div>
+  <h1>Mini с защитной рамкой и аккумулятором</h1>
+  <p>Экран и кнопка подключены проводами к переходнику 22 × 22 мм. Можно соединить их напрямую, как в A. Аккумулятор подключается к BAT на обороте XIAO. Нажимай на USB и BAT на схеме, чтобы проверить режимы питания.</p>
+  <div class="mobile">Проведи по схеме влево, чтобы увидеть рамку и экран.</div>
+ </header>
+ <div class="drawing" tabindex="0" aria-label="Схема D с горизонтальной прокруткой">
+ <svg viewBox="0 0 940 550" role="group" aria-labelledby="titleD descD">
+  <title id="titleD">Mini с переключателем аккумулятора. Схема и модель питания</title>
+  <desc id="descD">OLED подключён к 3V3, GND, D4 и D5 через переходник. Кнопка соединяет D1 с землёй. Выключатель разрывает только BAT+. USB-C подключается напрямую к плате XIAO. Кнопки модели питания доступны клавишей Tab, для переключения нажми Enter или пробел.</desc>
+  <text x="26" y="30" class="head">1 &nbsp; / &nbsp; СИГНАЛЫ ЧЕРЕЗ ПЕРЕХОДНИК</text>
+  <rect class="board" x="26" y="47" width="165" height="239" rx="9"/>
+  <text x="40" y="73" class="silk title">XIAO Sense</text>
+  <g class="dim aqua"><text x="40" y="111">Питание</text><text x="40" y="150">GPIO5</text><text x="40" y="189">GPIO6</text><text x="40" y="228">Земля</text><text x="40" y="267">GPIO2</text></g>
+  <g class="port silk" text-anchor="end"><text x="174" y="111">3V3</text><text x="174" y="150">D4</text><text x="174" y="189">D5</text><text x="174" y="228">GND</text><text x="174" y="267">D1</text></g>
+  <rect class="optional" x="216" y="47" width="170" height="239" rx="9"/>
+  <text x="301" y="73" text-anchor="middle" font-weight="bold">J1 → J2</text>
+  <rect class="part" x="411" y="47" width="160" height="196" rx="9"/>
+  <text x="427" y="73" class="title">SSD1306</text>
+  <g class="port"><text x="427" y="111">VCC / VIN</text><text x="427" y="150">SDA</text><text x="427" y="189">SCL</text><text x="427" y="228">GND</text></g>
+  <g class="net pos" tabindex="0"><path d="M191 105H411"/><circle cx="191" cy="105" r="5"/><circle cx="411" cy="105" r="5"/><text x="301" y="97" text-anchor="middle">3,3 В</text></g>
+  <g class="net data" tabindex="0"><path d="M191 144H411"/><circle cx="191" cy="144" r="5"/><circle cx="411" cy="144" r="5"/><text x="301" y="136" text-anchor="middle">Данные I²C</text></g>
+  <g class="net clk" tabindex="0"><path d="M191 183H411"/><circle cx="191" cy="183" r="5"/><circle cx="411" cy="183" r="5"/><text x="301" y="175" text-anchor="middle">Такт I²C</text></g>
+  <g class="net neg" tabindex="0"><path d="M191 222H411M360 222V261H317"/><circle cx="191" cy="222" r="5"/><circle cx="411" cy="222" r="5"/><circle cx="317" cy="261" r="5"/><rect x="355" y="217" width="10" height="10" rx="5"/><text x="301" y="214" text-anchor="middle">Общая земля</text></g>
+  <g class="net input" tabindex="0"><path d="M191 261H284L311 244"/><circle cx="191" cy="261" r="5"/><circle cx="284" cy="261" r="5"/></g>
+  <text x="411" y="263" class="dim">J3 · GND и BTN</text>
+  <text x="411" y="286" class="dim">Кнопка без фиксации</text>
+  <path class="axis" d="M596 18V296"/>
+  <text x="620" y="30" class="head">2 &nbsp; / &nbsp; ВИД СБОКУ</text>
+  <text x="764" y="64" text-anchor="middle" class="dim">Объектив открыт ↑ к листу</text>
+  <path d="M675 88H650V231H675M852 88H879V231H852" fill="none" stroke="#73929d" stroke-width="7" stroke-linejoin="round"/>
+  <path class="board" d="M740 101V79H789V101"/>
+  <rect class="part" x="681" y="101" width="167" height="33" rx="4"/>
+  <text x="764" y="123" text-anchor="middle">Камера Sense</text>
+  <rect class="board" x="672" y="137" width="185" height="33" rx="4"/>
+  <text x="764" y="159" class="silk" text-anchor="middle">XIAO ESP32-S3</text>
+  <rect class="part" x="665" y="174" width="198" height="30" rx="4"/>
+  <text x="764" y="195" text-anchor="middle">Рамка · LiPo 1S</text>
+  <rect x="679" y="209" width="171" height="34" fill="#007760" rx="4"/>
+  <text x="764" y="232" text-anchor="middle" class="silk">OLED ↓ к тебе</text>
+  <text x="764" y="268" class="dim" text-anchor="middle">Переходник рядом с XIAO</text>
+  <text x="764" y="289" class="dim" text-anchor="middle">LiPo изолирован от плат</text>
+  <path class="axis" d="M26 306H914"/>
+  <text x="26" y="332" class="head">3 &nbsp; / &nbsp; ПИТАНИЕ &nbsp; · &nbsp; НАЖМИ НА USB И BAT</text>
+  <text x="914" y="332" text-anchor="end" class="dim">Сначала проверь полярность мультиметром.</text>
+  <g id="usbToggle" tabindex="0" role="button" aria-label="Питание USB-C" aria-pressed="false">
+   <rect x="26" y="355" width="174" height="49" rx="8"/>
+   <text x="113" y="385" text-anchor="middle" id="usbLabel">USB · отключён</text>
+  </g>
+  <g class="net clk" id="usbWire"><path d="M200 380H282" stroke-dasharray="6 6"/><text x="241" y="368" text-anchor="middle">5 В</text></g>
+  <rect class="board" x="282" y="354" width="198" height="100" rx="8"/>
+  <text x="298" y="385" class="port silk">USB-C</text><text x="298" y="430" class="aqua">XIAO</text>
+  <text x="461" y="385" text-anchor="end" class="port silk">BAT+</text><text x="461" y="430" text-anchor="end" class="port silk">BAT−</text>
+  <g class="net pos" tabindex="0"><path d="M480 380H572M621 380H736"/><path id="batGate" d="M572 380L612 358"/><circle cx="480" cy="380" r="5"/><circle cx="572" cy="380" r="5"/><circle cx="621" cy="380" r="5"/><circle cx="736" cy="380" r="5"/><text x="672" y="370" text-anchor="middle">MTS-101</text></g>
+  <g class="net neg" tabindex="0"><path d="M480 424H736"/><circle cx="480" cy="424" r="5"/><circle cx="736" cy="424" r="5"/><text x="608" y="414" text-anchor="middle">Без выключателя</text></g>
+  <rect class="part" x="736" y="354" width="178" height="100" rx="8"/>
+  <text x="750" y="386" class="port">+</text><text x="750" y="430" class="port">−</text>
+  <text x="774" y="384" font-weight="bold">LiPo с защитой</text><text x="774" y="407" class="dim">1S · 900 мА·ч</text><text x="774" y="430" class="dim">3,7 В · до 4,2 В</text>
+  <g id="batToggle" tabindex="0" role="button" aria-label="Выключатель в разрыве BAT+" aria-pressed="false">
+   <rect x="26" y="415" width="174" height="49" rx="8"/>
+   <text x="113" y="445" text-anchor="middle" id="batLabel">BAT · OFF</text>
+  </g>
+  <rect class="optional" x="26" y="476" width="888" height="55" rx="8"/>
+  <text id="powerState" x="45" y="510" role="status" aria-live="polite">Плата выключена. Выключатель разрывает только BAT+.</text>
+ </svg>
+ </div>
+ <footer>
+  <p><b>1. Перед подключением LiPo</b>У XIAO площадка BAT− ближе к USB-C, BAT+ дальше. Проверь полярность вилки и прозвони отключённый переходник. Для первого запуска подключи только USB.</p>
+  <p><b>2. Питание и зарядка</b>В положении ON батарея питает плату без USB и может заряжаться при подключённом USB. В положении OFF батарея отключена, но от USB плата продолжает работать.</p>
+  <p class="alert">Кнопки на схеме моделируют питание. Они не проверяют реальное подключение. Не паяй аккумулятор и не подавай его напряжение на 3V3, 5V или GPIO.</p>
+ </footer>
+</article>
 </main>
+<script>
+(() => {
+  const get=id=>document.getElementById(id);
+  const usb=get('usbToggle'), bat=get('batToggle');
+  const enabled=node=>node.getAttribute('aria-pressed')==='true';
+  function update(){
+    const u=enabled(usb), b=enabled(bat);
+    get('usbLabel').textContent=u?'USB · подключён':'USB · отключён';
+    get('batLabel').textContent=b?'BAT · ON':'BAT · OFF';
+    get('usbWire').querySelector('path').setAttribute('stroke-dasharray',u?'none':'6 6');
+    get('batGate').setAttribute('d',b?'M572 380H621':'M572 380L612 358');
+    get('powerState').textContent=u
+      ? (b?'Питание от USB. Встроенный контроллер может заряжать LiPo.':'Питание от USB. Батарея отключена, зарядки нет.')
+      : (b?'Питание от LiPo. Для зарядки подключи USB-C.':'Плата выключена. Выключатель разрывает только BAT+.');
+  }
+  for(const node of [usb,bat]){
+    function toggle(){node.setAttribute('aria-pressed',String(!enabled(node)));update()}
+    node.addEventListener('click',toggle);
+    node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)toggle()}});
+  }
+})();
+</script>
 </html>

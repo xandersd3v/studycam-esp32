@@ -1,7 +1,7 @@
 /* Canvas 2D software renderer for the StudyCam viewer, no GPU required. */
 window.studySoftwareRenderer = function studySoftwareRenderer(canvas) {
   'use strict';
-  // Orthographic fallback for the three StudyCam assemblies. Use a depth buffer so
+  // Orthographic fallback for all StudyCam assemblies. Use a depth buffer so
   // even intersecting wires and long, thin PCB faces are sorted at every pixel.
   const T = window.THREE,
     ctx = canvas.getContext('2d', { alpha: true });

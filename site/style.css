@@ -1208,3 +1208,129 @@ details {
     min-width: 810px;
   }
 }
+
+.mini-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+  padding: 24px 26px;
+  gap: 24px;
+}
+.mini-files > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.mini-files > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 26px;
+}
+.mini-files h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mini-files h2 small,
+.included {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--tint);
+  border-radius: 7px;
+  padding: 5px 9px;
+  letter-spacing: normal;
+}
+.mini-files p,
+.mini-hint {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #53617a;
+}
+.mini-files p a,
+.current p a {
+  color: var(--blue);
+  font-weight: 550;
+}
+.file-links {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+.file-links .btn {
+  padding: 0 14px;
+  min-height: 40px;
+  font-size: 14px;
+  color: var(--blue);
+  gap: 7px;
+}
+.file-links .btn:hover {
+  background: var(--tint);
+  border-color: #bfd3fe;
+}
+.file-links .ic {
+  width: 17px;
+  height: 17px;
+}
+.flash .mini-hint {
+  margin-top: 14px;
+}
+@media (max-width: 960px) {
+  .mini-files {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+  .mini-files > div + div {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 18px 0 0;
+  }
+}
+@media (max-width: 430px) {
+  .variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .variants a {
+    justify-content: start;
+    padding-left: 14px;
+  }
+  .file-links {
+    gap: 7px;
+  }
+  .file-links .btn {
+    padding: 0 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .mini-files {
+    padding: 16px;
+  }
+  .mini-files h2 {
+    font-size: 18px;
+  }
+  .mini-files p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 460px) {
+  .view-modes:has([data-mode='back']) {
+    left: 10px;
+    top: 12px;
+  }
+  .viewer:has([data-mode='back']) .view-corner {
+    top: 12px;
+    right: 10px;
+  }
+  .view-modes:has([data-mode='back']) .ic {
+    display: none;
+  }
+  .view-modes:has([data-mode='back']) button {
+    padding: 8px 6px;
+  }
+}

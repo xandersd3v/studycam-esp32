@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="940" viewBox="0 0 900 940" role="img" aria-labelledby="name desc">
+<title id="name">Переходник StudyCam D Mini</title>
+<desc id="desc">Вид сверху. J1 слева к XIAO. J2 справа к OLED. J3 справа внизу к кнопке. Батарея подключается к XIAO отдельно.</desc>
+<rect width="900" height="940" fill="#f4f7fb"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#162742">
+<text x="450" y="48" font-size="31" font-weight="700">StudyCam D Mini · 22 × 22 мм</text>
+<text x="450" y="83" font-size="21">Вид со стороны маркировки · шаг 2,54 мм · отверстия Ø1 мм</text>
+<g transform="translate(109 115) scale(31)">
+<rect width="22" height="22" fill="#124e48" stroke="#163936" stroke-width="0.1"/>
+
+<path d="M7.3 3.38 H14.7" stroke="#f4776e" stroke-width="0.13"/>
+<path d="M7.3 5.92 H14.7" stroke="#4ed6bc" stroke-width="0.13"/>
+<path d="M7.3 8.46 H14.7" stroke="#82caff" stroke-width="0.13"/>
+<path d="M7.3 11 H14.7" stroke="#d9e4ed" stroke-width="0.13"/>
+<path d="M7.3 16.08 H14.7" stroke="#c7a9ff" stroke-width="0.13"/>
+<path d="M19.5 11 V13.54" stroke="#d9e4ed" stroke-width="0.18"/>
+<rect x="1.6" y="2.48" width="1.8" height="1.8" fill="#fcd477"/>
+<circle cx="2.5" cy="3.38" r=".5" fill="#12233a"/>
+<circle cx="2.5" cy="5.92" r=".9" fill="#fcd477"/>
+<circle cx="2.5" cy="5.92" r=".5" fill="#12233a"/>
+<circle cx="2.5" cy="8.46" r=".9" fill="#fcd477"/>
+<circle cx="2.5" cy="8.46" r=".5" fill="#12233a"/>
+<circle cx="2.5" cy="11" r=".9" fill="#fcd477"/>
+<circle cx="2.5" cy="11" r=".5" fill="#12233a"/>
+<circle cx="2.5" cy="16.08" r=".9" fill="#fcd477"/>
+<circle cx="2.5" cy="16.08" r=".5" fill="#12233a"/>
+<text x="5.45" y="3.73" font-size="1.045" font-weight="bold" fill="white">3V3</text>
+<text x="5.45" y="6.27" font-size="1.045" font-weight="bold" fill="white">D4</text>
+<text x="5.45" y="8.81" font-size="1.045" font-weight="bold" fill="white">D5</text>
+<text x="5.45" y="11.35" font-size="1.045" font-weight="bold" fill="white">GND</text>
+<text x="5.45" y="16.43" font-size="1.045" font-weight="bold" fill="white">D1</text>
+<rect x="18.6" y="2.48" width="1.8" height="1.8" fill="#fcd477"/>
+<circle cx="19.5" cy="3.38" r=".5" fill="#12233a"/>
+<circle cx="19.5" cy="5.92" r=".9" fill="#fcd477"/>
+<circle cx="19.5" cy="5.92" r=".5" fill="#12233a"/>
+<circle cx="19.5" cy="8.46" r=".9" fill="#fcd477"/>
+<circle cx="19.5" cy="8.46" r=".5" fill="#12233a"/>
+<circle cx="19.5" cy="11" r=".9" fill="#fcd477"/>
+<circle cx="19.5" cy="11" r=".5" fill="#12233a"/>
+<text x="16.55" y="3.73" font-size="1.045" font-weight="bold" fill="white">3V3</text>
+<text x="16.55" y="6.27" font-size="1.045" font-weight="bold" fill="white">SDA</text>
+<text x="16.55" y="8.81" font-size="1.045" font-weight="bold" fill="white">SCL</text>
+<text x="16.55" y="11.35" font-size="1.045" font-weight="bold" fill="white">GND</text>
+<rect x="18.6" y="12.64" width="1.8" height="1.8" fill="#fcd477"/>
+<circle cx="19.5" cy="13.54" r=".5" fill="#12233a"/>
+<circle cx="19.5" cy="16.08" r=".9" fill="#fcd477"/>
+<circle cx="19.5" cy="16.08" r=".5" fill="#12233a"/>
+<text x="16.55" y="13.89" font-size="1.045" font-weight="bold" fill="white">GND</text>
+<text x="16.55" y="16.43" font-size="1.045" font-weight="bold" fill="white">BTN</text>
+<text x="4.45" y="1.7" font-size="0.935" font-weight="bold" fill="white">J1 XIAO</text>
+<text x="17.55" y="1.7" font-size="0.935" font-weight="bold" fill="white">J2 OLED</text>
+<text x="11" y="13.89" font-size="0.935" font-weight="bold" fill="white">J3 KEY</text>
+<text x="11" y="19.55" font-size="1.375" font-weight="bold" fill="white">StudyCam D</text>
+</g>
+<text x="450" y="840" font-size="23" font-weight="bold">J1 → XIAO   ·   J2 → OLED   ·   J3 → кнопка</text>
+<text x="450" y="875" font-size="20">Между GND и D1 на J1 один шаг пропущен. Квадрат отмечает вывод 1.</text>
+<text x="450" y="908" font-size="20">Линии показывают соединения. Питание LiPo идёт отдельно на BAT платы XIAO.</text>
+</g></svg>

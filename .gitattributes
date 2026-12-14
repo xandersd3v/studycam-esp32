@@ -4,3 +4,5 @@
 *.woff2 binary
 *.webp binary
 *.png binary
+*.stl binary
+*.step binary

@@ -166,10 +166,16 @@
   }
   window.mountSimulator = function mountSimulator(element, variant = 'A') {
     mounts.get(element)?.();
-    if (!['A', 'B', 'C'].includes(variant)) variant = 'A';
+    if (!['A', 'B', 'C', 'D'].includes(variant)) variant = 'A';
     const round = variant === 'B';
     const rows = round ? 6 : 4;
-    const model = round ? 'Round Display' : variant === 'C' ? 'ESP32-CAM' : 'XIAO ESP32-S3';
+    const model = round
+      ? 'Round Display'
+      : variant === 'C'
+        ? 'ESP32-CAM'
+        : variant === 'D'
+          ? 'Mini · XIAO ESP32-S3'
+          : 'XIAO ESP32-S3';
     const target = round ? 'Коснись экрана' : 'Нажми на кнопку';
     const resetSVG = typeof window.icon === 'function' ? window.icon('rotate-ccw') : resetIcon;
     const root = document.createElement('div');

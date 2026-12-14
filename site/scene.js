@@ -4,7 +4,8 @@ window.mountViewer = function (view, id) {
     V = T.Vector3,
     pi = Math.PI,
     B = id === 'B',
-    C = id === 'C';
+    C = id === 'C',
+    D = id === 'D';
   const canvas = view.querySelector('canvas'),
     labelLayer = view.querySelector('.leaders');
   const q = (sel) => view.querySelector(sel);
@@ -20,7 +21,7 @@ window.mountViewer = function (view, id) {
   gl.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
     cam = new T.OrthographicCamera(-45, 45, 30, -30, 0.1, 600);
-  cam.up.set(0, 0, 1);
+  cam.up.set(0, D ? 1 : 0, D ? 0 : 1);
   const world = new T.Group();
   scene.add(world);
   const hemi = new T.HemisphereLight(0xffffff, 0xb9c8ef, 1.8);
@@ -389,21 +390,39 @@ window.mountViewer = function (view, id) {
       smd(sensor, 5.55, -2.8 + 1.25 * i, 0.58, i % 2);
     }
     silk(sensor, 'XIAO   SENSE', -0.26, -6.52, 0.57, 9.6, 1.22);
-    const ant = group(sensor, -6.06, 6.86, -2.05);
-    cable(
-      ant,
-      [
-        [0, 0, 0],
-        [-3, 1, 0.8],
-        [-6, 5, 1.2],
-        [-2, 10.7, 0.2],
-        [6, 11, 0.45],
-      ],
-      black,
-      0.29,
-    );
-    box(ant, 17, 4.35, 0.53, 0x252d30, 12.35, 11, 0.6, 0.43);
-    silk(ant, '2.4 GHz', 12.3, 11, 0.89, 7, 1, '#a7b3ad');
+    if (D) {
+      const ant = group(board, -5.54, 7.81, 1.43);
+      cable(
+        ant,
+        [
+          [0, 0, 0],
+          [-7, 0, 0.9],
+          [-15, -4, 1],
+          [-20, -9, 0.5],
+          [-21, -14, 1],
+        ],
+        black,
+        0.31,
+      );
+      box(ant, 5, 18, 0.65, 0x1c2431, -21, -13, 1, 0.68);
+      silk(ant, '2.4 GHz', -21, -13, 1.35, 11, 1.5, '#c0c9ca').rotation.z = pi / 2;
+    } else {
+      const ant = group(sensor, -6.06, 6.86, -2.05);
+      cable(
+        ant,
+        [
+          [0, 0, 0],
+          [-3, 1, 0.8],
+          [-6, 5, 1.2],
+          [-2, 10.7, 0.2],
+          [6, 11, 0.45],
+        ],
+        black,
+        0.29,
+      );
+      box(ant, 17, 4.35, 0.53, 0x252d30, 12.35, 11, 0.6, 0.43);
+      silk(ant, '2.4 GHz', 12.3, 11, 0.89, 7, 1, '#a7b3ad');
+    }
   } else {
     /* ESP32-CAM with on-board Wi-Fi trace antenna and camera socket. */
     box(board, 19, 6.1, 0.72, 0x203041, 0, 16.4, 0.91, 0.28);
@@ -464,7 +483,7 @@ window.mountViewer = function (view, id) {
     for (let i = 0; i < 4; i++) {
       const x = (i - 1.5) * 2.54;
       hole(display, x, 11.98, 0.58, 0.55);
-      box(display, 0.59, 0.59, 3.2, gold, x, 11.98, 0.26);
+      if (!D) box(display, 0.59, 0.59, 3.2, gold, x, 11.98, 0.26);
       silk(display, ['GND', 'VCC', 'SCL', 'SDA'][i], x, 9.63, 0.6, 2.18, 1.01);
     }
     for (let i = 0; i < 6; i++) smd(display, (i - 2.5) * 2.8, 4, -0.99, i % 2);
@@ -490,7 +509,7 @@ window.mountViewer = function (view, id) {
   const root = C ? [-16, 1, 1] : B ? [0, 0, 3] : [-15, -4, 0],
     dsp = C ? [17, 8, 1] : [14, 8, 0],
     pad = C ? [16, -13, -0.5] : [13, -13, -0.6];
-  if (!B) {
+  if (!B && !D) {
     const source = C
       ? [boardPin(-1, 1), boardPin(1, 0), boardPin(-1, 5), boardPin(-1, 3), boardPin(-1, 2)]
       : [boardPin(-1, 1), boardPin(-1, 2), boardPin(1, 5), boardPin(1, 4), boardPin(1, 1)];
@@ -552,6 +571,285 @@ window.mountViewer = function (view, id) {
       add(parent, geo, m, 0, 0, 0);
     });
   }
+  // Mini uses the coordinate system of case.py, centred halfway through the closed frame.
+  function miniAssembly() {
+    const tray = support,
+      lid = pins,
+      cell = group(),
+      adapter = group(),
+      rear = group(),
+      front = group(),
+      supply = group();
+    const resin = 0x355587,
+      shell = 0xdbe4f2,
+      pad = 0x9caec5,
+      red = 0xdd352c,
+      yellow = 0xf5b219,
+      green = 0x119974;
+    box(tray, 42, 48, 2, resin, 0, 0, -6.5, 3);
+    // Open, U-shaped rim with a 16 mm lead exit at the lower edge.
+    const rim = new T.Shape();
+    rim.moveTo(-8, -24);
+    rim.lineTo(-18, -24);
+    rim.quadraticCurveTo(-21, -24, -21, -21);
+    rim.lineTo(-21, 21);
+    rim.quadraticCurveTo(-21, 24, -18, 24);
+    rim.lineTo(18, 24);
+    rim.quadraticCurveTo(21, 24, 21, 21);
+    rim.lineTo(21, -21);
+    rim.quadraticCurveTo(21, -24, 18, -24);
+    rim.lineTo(8, -24);
+    rim.lineTo(8, -22);
+    rim.lineTo(18, -22);
+    rim.quadraticCurveTo(19, -22, 19, -21);
+    rim.lineTo(19, 21);
+    rim.quadraticCurveTo(19, 22, 18, 22);
+    rim.lineTo(-18, 22);
+    rim.quadraticCurveTo(-19, 22, -19, 21);
+    rim.lineTo(-19, -21);
+    rim.quadraticCurveTo(-19, -22, -18, -22);
+    rim.lineTo(-8, -22);
+    rim.closePath();
+    add(
+      tray,
+      new T.ExtrudeGeometry(rim, {
+        depth: 10.82,
+        bevelThickness: 0.09,
+        bevelSize: 0.07,
+        bevelSegments: 2,
+        curveSegments: 6,
+      }),
+      resin,
+      0,
+      0,
+      -5.41,
+    );
+    box(lid, 42, 48, 2, shell, 0, 0, 0, 3);
+    for (const side of [-1, 1]) {
+      for (const y of [-0.5, 13.5]) box(lid, 1.8, 6, 2.3, shell, side * 15.05, y, 2.15, 0.6);
+      box(lid, 6, 1.8, 2.3, shell, side * 8, -8.3, 2.15, 0.55);
+      box(lid, 7, 1.8, 2.3, shell, 0, -15 + side * 4.4, 2.15, 0.55);
+      box(lid, 3, 20, 1.5, pad, side * 8, 6.5, 1.75, 0.6);
+      box(tray, 2.4, 18, 1.5, pad, side * 6.8, 13.5, -8.25, 0.4);
+      box(tray, 2.5, 18, 1.5, pad, side * 4.5, -11, -8.25, 0.4);
+    }
+    box(lid, 5.8, 5.8, 1.5, pad, 0, -15, 1.75, 0.5);
+    silk(lid, 'MINI', 11.7, -15, 1.04, 9, 2.9, '#2855c7');
+    silk(lid, 'D / 01', -11.6, -15, 1.04, 8.3, 1.8, '#476389');
+    box(cell, 34, 40, 6.8, 0xc8cdd6, 0, 0, 0, 1.6);
+    box(cell, 33, 38, 0.4, 0xe2e6ed, 0, 0, 3.31, 1.6);
+    for (const side of [-1, 1]) box(cell, 33.8, 3.2, 6.94, 0xe8a229, 0, side * 18.5, 0, 1.1);
+    print(cell, 30, 28, 0, 0, 3.57, (ctx, w) => {
+      for (const [name, y, size] of [
+        ['LiPo', 5, 4.8],
+        ['3.7 V   900 mAh', 10, 2.5],
+        ['LP683440', 15.5, 2],
+        ['+        −', 25, 2.4],
+      ])
+        txt(ctx, name, w / 2, y, size, '#354153');
+      ctx.fillStyle = '#354153';
+      for (let i = 0; i < 42; i++) ctx.fillRect(4 + i * 0.52, 18, ((i % 3) + 1) * 0.135, 3);
+    });
+    for (const s of [-1, 1])
+      cable(
+        cell,
+        [
+          [2 * s, -19.9, 0],
+          [2 * s, -23, 0],
+          [3 * s, -26, -1],
+          [s, -29, -2],
+        ],
+        s < 0 ? red : black,
+        0.49,
+      );
+    box(cell, 5, 3.7, 3.4, 0xe8e6dc, 0, -30, -2, 0.45);
+    // The front of the optional breakout faces away from the display. Pad rows are read from the top.
+    box(adapter, 22, 22, 0.8, 0x0c6453, 0, 0, 0, 0.4);
+    const left = -8.5,
+      right = 8.5,
+      rows = [7.62, 5.08, 2.54, 0, -5.08];
+    for (let i = 0; i < 5; i++) {
+      const y = rows[i];
+      hole(adapter, left, y, 0.44, 0.48);
+      silk(adapter, ['3V3', 'D4', 'D5', 'GND', 'D1'][i], left + 2.55, y, 0.48, 2.43, 1.09);
+      if (i < 4) {
+        hole(adapter, right, y, 0.44, 0.48);
+        silk(adapter, ['3V3', 'SDA', 'SCL', 'GND'][i], right - 2.55, y, 0.48, 2.43, 1.09);
+        box(adapter, 9, 0.34, 0.025, 0x2a8970, 0, y, 0.42);
+      }
+    }
+    for (const [i, txt] of ['GND', 'BTN'].entries()) {
+      hole(adapter, right, rows[3] - 2.54 * (i + 1), 0.44, 0.48);
+      silk(adapter, txt, right - 2.55, rows[3] - 2.54 * (i + 1), 0.48, 2.43, 1.09);
+    }
+    silk(adapter, 'J1 XIAO', -6.55, 9.65, 0.49, 6, 0.9);
+    silk(adapter, 'J2 OLED', 6.55, 9.65, 0.49, 6, 0.9);
+    silk(adapter, 'J3 KEY', 0, -2.54, 0.49, 5, 0.9);
+    silk(adapter, 'StudyCam D', 0, -8.3, 0.49, 12.5, 1.8);
+    // Wires appear after both of their endpoints are seated. No battery current flows through the adapter.
+    const start = [
+      [-7.62, 16.04],
+      [7.62, 10.96],
+      [7.62, 8.42],
+      [-7.62, 18.58],
+      [7.62, 18.58],
+    ];
+    for (let i = 0; i < 5; i++) {
+      const [x, y] = start[i],
+        z = -11.5 - i * 0.36,
+        side = Math.sign(x);
+      cable(
+        rear,
+        [
+          [x, y, -10.26],
+          [side * (10 + i * 0.65), y - 2, z],
+          [side * (11 + i * 0.65), 3, z],
+          [3 + i * 2, 1 - i, z],
+          [-left, -11 + rows[i], -9.96],
+        ],
+        [red, green, yellow, black, blue][i],
+        0.36,
+      );
+    }
+    for (let i = 0; i < 4; i++) {
+      const x = ([1, 3, 2, 0][i] - 1.5) * 2.54,
+        sideX = -23 - i * 1.12;
+      cable(
+        front,
+        [
+          [-right, -11 + rows[i], -9.94],
+          [sideX, -6 - i * 1.5, -12],
+          [sideX, 13, -12],
+          [sideX, 25 + i, -5],
+          [sideX + 1, 25 + i, 9],
+          [x - 2, 24 + i, 12],
+          [x, 18.48, 10.24],
+        ],
+        [red, green, yellow, black][i],
+        0.36,
+      );
+    }
+    for (let i = 0; i < 2; i++)
+      cable(
+        front,
+        [
+          [-right, -11 + rows[3] - 2.54 * (i + 1), -10],
+          [-17, -22 - i, -11],
+          [-21 - i, -24, -7],
+          [-22 - i, -21, 7],
+          [-14, -17 + 4 * i, 10],
+          [i ? 3.72 : -3.72, -17 + 4 * i, 9.4],
+        ],
+        i ? blue : black,
+        0.38,
+      );
+    // External, inline power switch and keyed connector, shown schematically.
+    box(supply, 8, 11, 7, 0x21334b, 15, -32, -4, 1);
+    box(supply, 8.2, 11.2, 1, silver, 15, -32, 0, 0.7);
+    disc(supply, 3.2, 2.6, silver, 15, -32, 1.2, 6);
+    disc(supply, 2.3, 1, black, 15, -32, 2.74);
+    disc(supply, 1.15, 7.4, silver, 15, -33.4, 6.25).rotation.x = 0.43;
+    disc(supply, 1.4, 3.7, black, 15, -34.8, 9.45).rotation.x = 0.43;
+    box(supply, 5.1, 3, 3.55, 0xe8e6dc, 0, -33.3, -3.6, 0.4);
+    cable(
+      supply,
+      [
+        [-1, -34.6, -3.6],
+        [-0.6, -38, -4],
+        [6, -39, -4],
+        [11, -35, -4],
+      ],
+      red,
+      0.51,
+    );
+    cable(
+      supply,
+      [
+        [11, -29, -4],
+        [7, -27, -5],
+        [13, -20, -10],
+        [14, 2, -10],
+        [3, 8, -8.6],
+      ],
+      red,
+      0.51,
+    );
+    cable(
+      supply,
+      [
+        [1, -34.6, -3.6],
+        [5, -31, -5],
+        [13, -24, -11],
+        [16, -10, -12],
+        [16, 10, -11],
+        [3, 12, -8.6],
+      ],
+      black,
+      0.51,
+    );
+    for (const p of [cell, adapter, rear, front, supply]) batch(p);
+    board.rotation.x = sensor.rotation.x = plug.rotation.x = pi;
+    const labels = [
+      [sensor, [0, 0, 7.4], 'Камера Sense', 0.15, 0.23],
+      [adapter, [1, 0, 0.5], 'Переходник', 0.15, 0.72],
+      [display, [10, 6, 1.6], 'OLED 0,96″', 0.85, 0.24],
+      [keypad, [0, 0, 4.4], 'Кнопка', 0.85, 0.72],
+      [cell, [3, 12, 3.5], 'LiPo 1S', 0.53, 0.2],
+      [supply, [15, -33, 3], 'Тумблер', 0.2, 0.76],
+      [board, [-26.5, -5.2, 2.5], 'Антенна', 0.88, 0.18],
+    ];
+    function showLabel(i, mode, step, orbit) {
+      if (mode === 'split') return i <= 4;
+      const back = Math.cos(orbit) < 0;
+      if (back) return i === 0 || i === 1 || i === 6;
+      return i === 2 || i === 3 || (i === 5 && (mode === 'full' || step === 5));
+    }
+    function pose(index, how) {
+      const s = how === 'split' ? 0 : how === 'step' ? index : 5,
+        split = s === 0;
+      const back = how === 'back' || s === 1 || s === 2,
+        usb = s === 4,
+        ready = s === 5;
+      const tx = split ? -14 : 0,
+        x = split ? -44 : 0,
+        lift = split ? 16 : 0;
+      // Rows 0–6 are shared with A. Row 7 drives wire reveal, USB and orbit.
+      return [
+        [x, 13.5, -9.56 - lift, 0],
+        [x, 11.85, -13.31 - lift + (split ? 8 : 0), 0],
+        [split ? 39 : 0, 6.5, 9.55 + (split ? 33 : s < 3 ? 15 : 0), 0],
+        [split ? 39 : 0, -15, 9 + (split ? 33 : s < 3 ? 15 : 0), 0],
+        [tx, 0, split ? -12 : 0, 0],
+        [split ? 30 : 0, 0, 6.5 + (split ? 25 : s < 3 ? 9 : 0), 0],
+        [0, 24.66 + (usb ? 0 : 10), -11.69, 0],
+        [+(s >= 2), +(s >= 3), +usb, back ? pi : split ? -0.17 : 0],
+        [split ? 3 : ready ? 0 : 49, 0, split ? 9 : -1.6, +split],
+        [split ? -44 : s === 1 ? 8 : 0, -11, -9.4 - (split ? 16 : s === 1 ? 10 : 0), +split],
+        split ? [0, -2, 4, 110, 155] : ready ? [0, -6, 0, 96, 92] : [11, usb ? 8 : 0, 0, usb ? 114 : 97, 130],
+        [+ready],
+      ];
+    }
+    function apply(s) {
+      cell.position.fromArray(s[8]);
+      adapter.position.fromArray(s[9]);
+      board.rotation.y = sensor.rotation.y = s[8][3] * pi;
+      adapter.rotation.y = (1 - s[9][3]) * pi;
+      for (const [g, p] of [
+        [rear, s[7][0]],
+        [front, s[7][1]],
+        [supply, s[11][0]],
+      ]) {
+        g.visible = p > 0.02;
+        for (const child of g.children)
+          if (child.geometry) {
+            const geo = child.geometry;
+            geo.setDrawRange(0, Math.floor(((geo.index?.count ?? geo.attributes.position.count) * p) / 3) * 3);
+          }
+      }
+    }
+    return { pose, apply, labels, showLabel };
+  }
+  const mini = D ? miniAssembly() : null;
   [board, sensor, display, keypad, support, pins, plug].forEach(batch);
   function shadow(parent, size, opacity = 0.32) {
     const face = print(
@@ -576,22 +874,23 @@ window.mountViewer = function (view, id) {
     face.material.depthWrite = false;
     return [face, parent];
   }
-  const shadows = [
-    shadow(board, B ? 54 : C ? 49 : 38),
-    ...(!B ? [shadow(display, 44, 0.27), shadow(keypad, 16, 0.35)] : []),
-  ];
-  const leaders = B
-    ? [
-        [sensor, [0, 0, 7.4], 'Камера', 0.22, 0.23],
-        [board, [6, -6, 0], 'ESP32-S3', 0.82, 0.4],
-        [display, [-13, -6, 0], 'Round 1,28″', 0.18, 0.73],
-      ]
-    : [
-        [sensor, [0, 0, camZ + 6], C ? 'OV2640' : 'Камера Sense', 0.18, 0.22],
-        [board, [-rail, -6, 0.82], C ? 'ESP32-CAM' : 'ESP32-S3', 0.14, 0.73],
-        [display, [11, 5, 1.89], 'OLED 0,96″', 0.84, 0.23],
-        [keypad, [0, 0, 4.4], 'Кнопка', 0.82, 0.72],
-      ];
+  const shadows = D
+    ? []
+    : [shadow(board, B ? 54 : C ? 49 : 38), ...(!B ? [shadow(display, 44, 0.27), shadow(keypad, 16, 0.35)] : [])];
+  const leaders = D
+    ? mini.labels
+    : B
+      ? [
+          [sensor, [0, 0, 7.4], 'Камера', 0.22, 0.23],
+          [board, [6, -6, 0], 'ESP32-S3', 0.82, 0.4],
+          [display, [-13, -6, 0], 'Round 1,28″', 0.18, 0.73],
+        ]
+      : [
+          [sensor, [0, 0, camZ + 6], C ? 'OV2640' : 'Камера Sense', 0.18, 0.22],
+          [board, [-rail, -6, 0.82], C ? 'ESP32-CAM' : 'ESP32-S3', 0.14, 0.73],
+          [display, [11, 5, 1.89], 'OLED 0,96″', 0.84, 0.23],
+          [keypad, [0, 0, 4.4], 'Кнопка', 0.82, 0.72],
+        ];
   labelLayer.innerHTML = leaders.map(() => '<path/><circle r="4.5"/>').join('');
   leaders.forEach((r) => {
     const el = document.createElement('span');
@@ -600,13 +899,13 @@ window.mountViewer = function (view, id) {
     view.append(el);
     r.push(el);
   });
-  let angle = B ? 0.62 : 0.48,
-    elev = B ? 0.63 : 0.99,
+  let angle = D ? -0.53 : B ? 0.62 : 0.48,
+    elev = D ? 0.29 : B ? 0.63 : 0.99,
     zoom = 1,
     spinning = false,
     hasLabels = true,
     step = 0,
-    mode = B ? 'split' : 'full',
+    mode = B || D ? 'split' : 'full',
     W,
     H,
     tick = 0,
@@ -619,6 +918,7 @@ window.mountViewer = function (view, id) {
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function pose(index, how) {
+    if (D) return mini.pose(index, how);
     const split = how === 'split',
       guided = how === 'step',
       all = how === 'full';
@@ -652,6 +952,7 @@ window.mountViewer = function (view, id) {
       g.position.fromArray(s[i]);
       g.rotation.z = s[i][3];
     });
+    if (D) mini.apply(s);
     if (B) display.rotation.x = pi;
     plug.visible = s[7][2] > 0.02;
     plug.scale.setScalar(Math.max(0.01, s[7][2]));
@@ -709,16 +1010,22 @@ window.mountViewer = function (view, id) {
       if (f >= 1) from = null;
       else redraw();
     }
-    const target = new V(0, B ? 0 : 2, B ? -2 : 2);
-    const complete = state[7][3];
+    const target = D ? new V(...state[10]) : new V(0, B ? 0 : 2, B ? -2 : 2);
+    const complete = D ? 0 : state[7][3];
     const pitch = clamp(elev + (B ? -1.68 : 0.36) * complete, -1.55, 1.55);
-    const orbit = angle - (B ? 0.51 : 0.43) * complete;
+    const orbit = D ? angle + state[7][3] : angle - (B ? 0.51 : 0.43) * complete;
     cam.position
-      .set(Math.sin(orbit) * Math.cos(pitch), -Math.cos(orbit) * Math.cos(pitch), Math.sin(pitch))
+      .set(
+        Math.sin(orbit) * Math.cos(pitch),
+        D ? Math.sin(pitch) : -Math.cos(orbit) * Math.cos(pitch),
+        D ? Math.cos(orbit) * Math.cos(pitch) : Math.sin(pitch),
+      )
       .multiplyScalar(145)
       .add(target);
     cam.lookAt(target);
-    const span = Math.max((((B ? 60 : C ? 78 : 67) * H) / W) * 1.2, B ? 66 : C ? 73 : 64);
+    const span = D
+      ? Math.max(state[10][3], (state[10][4] * H) / W)
+      : Math.max((((B ? 60 : C ? 78 : 67) * H) / W) * 1.2, B ? 66 : C ? 73 : 64);
     const size = span / (zoom * 2);
     cam.left = (-size * W) / H;
     cam.right = (size * W) / H;
@@ -732,8 +1039,10 @@ window.mountViewer = function (view, id) {
     const visible = hasLabels && !spinning && zoom <= 1.19 && W > 515 && complete < 0.5;
     labelLayer.style.display = visible ? '' : 'none';
     leaders.forEach(([g, point, name, x, y, el], i) => {
-      el.hidden = !visible;
-      if (!visible) return;
+      const show = visible && (!D || mini.showLabel(i, mode, step, orbit));
+      el.hidden = !show;
+      if (D) for (const item of [2 * i, 2 * i + 1]) labelLayer.children[item].style.display = show ? '' : 'none';
+      if (!show) return;
       const vec = new V(...point).applyMatrix4(g.matrixWorld).project(cam),
         ax = ((vec.x + 1) * W) / 2,
         ay = ((1 - vec.y) * H) / 2;
@@ -755,6 +1064,7 @@ window.mountViewer = function (view, id) {
   }
   function change(index, how, replay = false) {
     const prev = mode;
+    if (D && how === 'step' && !replay) reset();
     step = index;
     mode = how;
     spinning = false;
@@ -765,7 +1075,7 @@ window.mountViewer = function (view, id) {
         : state;
     if (!from) {
       apply(to);
-      from = pose(0, B ? 'full' : 'split');
+      from = pose(0, B || D ? 'full' : 'split');
     }
     started = performance.now();
     sync();
@@ -777,8 +1087,8 @@ window.mountViewer = function (view, id) {
   }
   function reset() {
     zoom = 1;
-    angle = B ? 0.62 : 0.48;
-    elev = B ? 0.63 : 0.99;
+    angle = D ? -0.53 : B ? 0.62 : 0.48;
+    elev = D ? 0.29 : B ? 0.63 : 0.99;
     spinning = false;
     sync();
     redraw();
@@ -787,6 +1097,7 @@ window.mountViewer = function (view, id) {
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.mode) {
+      if (D) reset();
       change(step, b.dataset.mode, b.dataset.mode === mode);
       return;
     }
@@ -888,7 +1199,7 @@ window.mountViewer = function (view, id) {
   change(0, mode);
   return {
     step(index, replay = false) {
-      change(index, index ? 'step' : B ? 'split' : 'full', replay);
+      change(index, index ? 'step' : B || D ? 'split' : 'full', replay);
     },
     dispose() {
       clean.abort();

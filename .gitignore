@@ -8,6 +8,9 @@ firmware/StudyCam/build/
 *.zip
 !licenses/sources.zip
 *.log
+hardware/mini/adapter/.checks/
+*.kicad_prl
+!hardware/mini/adapter/StudyCam-D-Gerber.zip
 *.pem
 *.key
 .env*
